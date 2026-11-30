@@ -33,9 +33,12 @@ export default function LoginPage() {
             {formState.errors.password.message}
           </p>
         )}
-        <div className="text-right text-sm">
-          <Link to="/forgot-password" className="text-blue-600">
-            Forgot password?
+        <div className="flex justify-end">
+          <Link
+            to="/forgot-password"
+            className="text-sm font-medium text-[#1557C0] hover:underline"
+          >
+            Forgot Password?
           </Link>
         </div>
         <Button type="submit" disabled={isPending} className="w-full">
