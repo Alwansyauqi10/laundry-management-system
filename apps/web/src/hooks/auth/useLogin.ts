@@ -1,4 +1,4 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import axios from "axios";
 import api from "@/lib/axios";
@@ -17,9 +17,16 @@ function getErrorMessage(error: unknown) {
 }
 
 export default function useLogin() {
+  const queryClient = useQueryClient();
+
   return useMutation({
     mutationFn: loginUser,
-    onSuccess: () => toast.success("Login successful"),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ["auth", "me"],
+      });
+      toast.success("Login successful");
+    },
     onError: (error) => toast.error(getErrorMessage(error)),
   });
 }
