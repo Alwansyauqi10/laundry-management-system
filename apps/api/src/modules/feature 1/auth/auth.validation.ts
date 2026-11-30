@@ -24,11 +24,20 @@ export const forgotPasswordSchema = z.object({
   }),
 });
 
-export const resetPasswordSchema = z.object({
-  password: z.string().min(8, {
-    message: "Password must be at least 8 characters",
-  }),
-});
+export const resetPasswordSchema = z
+  .object({
+    token: z.string().min(1, "Reset token is required"),
+    password: z.string().min(8, {
+      message: "Password must be at least 8 characters",
+    }),
+    confirmPassword: z.string().min(1, {
+      message: "Please confirm your password",
+    }),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  });
 
 export const verifyEmailSchema = z.object({
   email: z.string().trim().email({
@@ -42,8 +51,14 @@ export const verifyEmailSchema = z.object({
   }),
 });
 
+export const updateProfileSchema = z.object({
+  name: z.string().trim().min(3, "Name must be at least 3 characters"),
+  phone: z.string().trim().max(20, "Phone number is too long").optional(),
+});
+
 export type RegisterSchema = z.infer<typeof registerSchema>;
 export type LoginSchema = z.infer<typeof loginSchema>;
 export type ForgotPasswordSchema = z.infer<typeof forgotPasswordSchema>;
 export type ResetPasswordSchema = z.infer<typeof resetPasswordSchema>;
 export type VerifyEmailSchema = z.infer<typeof verifyEmailSchema>;
+export type UpdateProfileSchema = z.infer<typeof updateProfileSchema>;
