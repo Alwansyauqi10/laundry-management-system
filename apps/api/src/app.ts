@@ -2,6 +2,9 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
+import cookieParser from "cookie-parser";
+import { authRoutes } from "./modules/feature 1/auth/auth.routes";
+import { addressRoutes } from "./modules/feature 1/address/address.routes";
 import userRouter from "./modules/user/user.router";
 import { globalError, notFoundError } from "./utils/errors";
 
@@ -22,6 +25,10 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
+
 // HTTP logger
 app.use(morgan("dev"));
 
@@ -34,6 +41,8 @@ app.get("/api/health", (_req, res) => {
   });
 });
 
+app.use("/api/auth", authRoutes);
+app.use("/api/addresses", addressRoutes);
 app.use("/api/users", userRouter);
 
 app.use(notFoundError);
