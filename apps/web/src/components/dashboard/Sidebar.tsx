@@ -1,3 +1,4 @@
+
 import { Link, NavLink } from "react-router-dom";
 import type { DashboardSidebarMenuItem } from "./DashboardSidebarMenu";
 
@@ -7,14 +8,14 @@ interface SidebarProps {
 
 const Sidebar = ({ menuItems }: SidebarProps) => {
   return (
-    <aside className="sticky top-0 flex h-screen w-64 shrink-0 flex-col bg-[#0F4C81] text-white">
+    <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-[#0F4C81] text-white md:flex">
       {/* Logo */}
       <div className="flex h-20 shrink-0 items-center justify-center border-b border-white/10">
         <Link to="/" className="flex items-center justify-center">
           <img
             src="/Laundrix Sparkling Water Drop Logo.png"
             alt="Laundrix"
-            className="h-16 mt-2 w-auto max-w-55 object-contain"
+            className="mt-2 h-16 w-auto max-w-[220px] object-contain"
           />
         </Link>
       </div>
@@ -44,8 +45,10 @@ const Sidebar = ({ menuItems }: SidebarProps) => {
       </nav>
 
       {/* Footer */}
-      <div className="shrink-0 border-t border-white/10 p-4">
-        <p className="text-xs text-blue-200">© 2026 Laundrix</p>
+      <div className="shrink-0 border-t border-white/10 px-6 py-4">
+        <p className="text-xs text-blue-200">
+          © 2026 Laundrix
+        </p>
       </div>
     </aside>
   );
