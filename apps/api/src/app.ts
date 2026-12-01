@@ -1,8 +1,9 @@
-
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
+import userRouter from "./modules/user/user.router";
+import { globalError, notFoundError } from "./utils/errors";
 
 const app = express();
 
@@ -32,5 +33,10 @@ app.get("/api/health", (_req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+app.use("/api/users", userRouter);
+
+app.use(notFoundError);
+app.use(globalError);
 
 export default app;
