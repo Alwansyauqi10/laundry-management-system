@@ -23,6 +23,10 @@ import WorkersPage from "@/pages/feature 3/WorkersPage";
 import AttendancePage from "@/pages/feature 3/AttendancePage";
 import DriversPage from "@/pages/feature 3/DriversPage";
 
+// feature 2
+import AdminRoute from "@/components/AdminRoute";
+import AdminDashboardPage from "@/pages/feature 2/AdminDashboardPage";
+
 export default function AppRoutes() {
   return (
     <Routes>
@@ -35,7 +39,6 @@ export default function AppRoutes() {
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/verify-email" element={<VerifyEmailPage />} />
       <Route path="/login" element={<LoginPage />} />
-
       <Route element={<ProtectedRoute />}>
         <Route path="/profile" element={<ProfilePage />}>
           <Route index element={<ProfileDetailPage />} />
@@ -43,21 +46,23 @@ export default function AppRoutes() {
           <Route path="address/create" element={<CreateAddressPage />} />
         </Route>
       </Route>
-
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-
       <Route
         path="/confirm-reset-password"
         element={<ConfirmResetPasswordPage />}
       />
-
       {/* Feature 3 - Dashboard */}
       <Route element={<DashboardLayout />}>
         <Route path="workers" element={<WorkersPage />} />
         <Route path="attendance" element={<AttendancePage />} />
         <Route path="drivers" element={<DriversPage />} />
       </Route>
-
+      {/* Feature 2 - Admin Dashboard */}
+      <Route element={<AdminRoute />}>
+        <Route element={<DashboardLayout />}>
+          <Route path="admin" element={<AdminDashboardPage />} />
+        </Route>
+      </Route>
       {/* 404 */}
       <Route path="*" element={<div>404 - Page Not Found</div>} />
     </Routes>
