@@ -1,5 +1,6 @@
-import { Bell, ChevronDown } from "lucide-react";
-
+import { Bell, ChevronDown, LogOut } from "lucide-react";
+import { useState } from "react";
+import useLogout from "@/hooks/auth/useLogout";
 interface DashboardHeaderProps {
   title: string;
   breadcrumb?: string;
@@ -10,9 +11,20 @@ interface DashboardHeaderProps {
 const DashboardHeader = ({
   title,
   breadcrumb,
-  userName = "Alwansky",
-  userRole = "Worker",
+  userName = "Guest",
+  userRole = "",
 }: DashboardHeaderProps) => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const logoutMutation = useLogout();
+
+  function toggleMenu() {
+    setIsMenuOpen(!isMenuOpen);
+  }
+
+  function handleLogout() {
+    setIsMenuOpen(false);
+    logoutMutation.mutate();
+  }
   return (
     <header className="sticky top-0 z-30 flex h-20 shrink-0 items-center justify-between border-b border-slate-200 bg-white px-6 md:px-8">
       {/* Page Information */}
@@ -28,9 +40,7 @@ const DashboardHeader = ({
           )}
         </div>
 
-        <h1 className="text-xl font-semibold text-slate-900">
-          {title}
-        </h1>
+        <h1 className="text-xl font-semibold text-slate-900">{title}</h1>
       </div>
 
       {/* Header Actions */}
@@ -47,31 +57,43 @@ const DashboardHeader = ({
         </button>
 
         {/* User Profile */}
-        <button
-          type="button"
-          className="flex items-center gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-slate-50"
-        >
-          {/* Avatar */}
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-sm font-semibold text-[#0F4C81]">
-            {userName.charAt(0).toUpperCase()}
-          </div>
+        {/* User Profile */}
+        <div className="relative">
+          <button
+            type="button"
+            aria-expanded={isMenuOpen}
+            onClick={toggleMenu}
+            className="flex items-center gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-slate-50"
+          >
+            {/* Avatar */}
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-sm font-semibold text-[#0F4C81]">
+              {userName.charAt(0).toUpperCase()}
+            </div>
 
-          {/* User Information */}
-          <div className="hidden text-left sm:block">
-            <p className="text-sm font-medium text-slate-900">
-              {userName}
-            </p>
+            {/* User Information */}
+            <div className="hidden text-left sm:block">
+              <p className="text-sm font-medium text-slate-900">{userName}</p>
 
-            <p className="text-xs text-slate-500">
-              {userRole}
-            </p>
-          </div>
+              <p className="text-xs text-slate-500">{userRole}</p>
+            </div>
 
-          <ChevronDown
-            size={16}
-            className="text-slate-400"
-          />
-        </button>
+            <ChevronDown size={16} className="text-slate-400" />
+          </button>
+
+          {isMenuOpen && (
+            <div className="absolute right-0 top-full mt-2 w-44 rounded-lg border border-slate-200 bg-white p-1 shadow-lg">
+              <button
+                type="button"
+                disabled={logoutMutation.isPending}
+                onClick={handleLogout}
+                className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-red-600 transition-colors hover:bg-red-50"
+              >
+                <LogOut size={16} />
+                <span>Log out</span>
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </header>
   );
