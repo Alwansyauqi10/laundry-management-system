@@ -26,6 +26,7 @@ import DriversPage from "@/pages/feature 3/DriversPage";
 // feature 2
 import AdminRoute from "@/components/AdminRoute";
 import AdminDashboardPage from "@/pages/feature 2/AdminDashboardPage";
+import UsersPage from "@/pages/feature 2/UsersPage";
 
 export default function AppRoutes() {
   return (
@@ -61,6 +62,7 @@ export default function AppRoutes() {
       <Route element={<AdminRoute />}>
         <Route element={<DashboardLayout />}>
           <Route path="admin" element={<AdminDashboardPage />} />
+          <Route path="users" element={<UsersPage />} />
         </Route>
       </Route>
       {/* 404 */}
