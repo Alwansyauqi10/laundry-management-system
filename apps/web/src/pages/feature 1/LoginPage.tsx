@@ -6,6 +6,8 @@ import useLogin from "@/hooks/auth/useLogin";
 import { loginSchema, type LoginSchema } from "@/Schema/feature 1/login";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import type { CurrentUser } from "@/hooks/auth/useCurrentUser";
+import api from "@/lib/axios";
 
 export default function LoginPage() {
   const { register, handleSubmit, formState } = useForm<LoginSchema>({
@@ -13,8 +15,25 @@ export default function LoginPage() {
   });
   const { mutate, isPending } = useLogin();
   const navigate = useNavigate();
+  async function handleLoginSuccess() {
+    try {
+      const response = await api.get<{ user: CurrentUser }>("/auth/me");
+      const role = response.data.user.role;
+
+      if (role === "SUPER_ADMIN" || role === "OUTLET_ADMIN") {
+        navigate("/admin");
+        return;
+      }
+
+      navigate("/");
+    } catch {
+      navigate("/");
+    }
+  }
+
   const handleLogin = (values: LoginSchema) =>
-    mutate(values, { onSuccess: () => navigate("/") });
+    mutate(values, { onSuccess: handleLoginSuccess });
+
   return (
     <form onSubmit={handleSubmit(handleLogin)}>
       <div className="w-[400px] mx-auto mt-20 border border-gray-200 rounded-xl p-8 space-y-4 shadow-sm">
