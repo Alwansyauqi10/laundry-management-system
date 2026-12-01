@@ -1,0 +1,35 @@
+import { ClipboardCheck, LayoutDashboard, Shirt, Truck } from "lucide-react";
+
+export const dashboardSidebarMenu = [
+  {
+    label: "Dashboard",
+    path: "/admin",
+    icon: LayoutDashboard,
+    roles: ["SUPER_ADMIN", "OUTLET_ADMIN"],
+  },
+  {
+    label: "Attendance",
+    path: "/attendance",
+    icon: ClipboardCheck,
+  },
+  {
+    label: "Worker Management",
+    path: "/workers",
+    icon: Shirt,
+  },
+  {
+    label: "Driver Management",
+    path: "/drivers",
+    icon: Truck,
+  },
+];
+
+export type DashboardSidebarMenuItem = {
+  label: string;
+  path: string;
+  icon: React.ComponentType<{
+    size?: number;
+    className?: string;
+  }>;
+  roles?: string[];
+};
