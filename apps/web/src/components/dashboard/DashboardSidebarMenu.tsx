@@ -1,4 +1,10 @@
-import { ClipboardCheck, LayoutDashboard, Shirt, Truck } from "lucide-react";
+import {
+  ClipboardCheck,
+  LayoutDashboard,
+  Shirt,
+  Truck,
+  Users,
+} from "lucide-react";
 
 export const dashboardSidebarMenu = [
   {
@@ -6,6 +12,12 @@ export const dashboardSidebarMenu = [
     path: "/admin",
     icon: LayoutDashboard,
     roles: ["SUPER_ADMIN", "OUTLET_ADMIN"],
+  },
+  {
+    label: "User Management",
+    path: "/users",
+    icon: Users,
+    roles: ["SUPER_ADMIN"],
   },
   {
     label: "Attendance",
