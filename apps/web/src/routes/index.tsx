@@ -27,6 +27,7 @@ import DriversPage from "@/pages/feature 3/DriversPage";
 import AdminRoute from "@/components/AdminRoute";
 import AdminDashboardPage from "@/pages/feature 2/AdminDashboardPage";
 import UsersPage from "@/pages/feature 2/UsersPage";
+import PasswordPage from "@/pages/feature 1/PasswordPage";
 
 export default function AppRoutes() {
   return (
@@ -45,6 +46,7 @@ export default function AppRoutes() {
           <Route index element={<ProfileDetailPage />} />
           <Route path="address" element={<AddressPage />} />
           <Route path="address/create" element={<CreateAddressPage />} />
+          <Route path="password" element={<PasswordPage />} />
         </Route>
       </Route>
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />

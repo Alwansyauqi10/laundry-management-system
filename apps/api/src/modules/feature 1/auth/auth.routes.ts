@@ -9,6 +9,7 @@ import {
   forgotPasswordController,
   resetPasswordController,
   uploadProfilePictureController,
+  changePasswordController,
 } from "./auth.controller";
 import { validate } from "./auth.validation.middleware";
 import {
@@ -18,9 +19,10 @@ import {
   updateProfileSchema,
   forgotPasswordSchema,
   resetPasswordSchema,
+  changePasswordSchema,
 } from "./auth.validation";
 import { authenticate } from "./auth.middleware";
-import { handleAvatarUpload } from "../../../middleware/upload.middleware";
+import { handleAvatarUpload } from "../../../middlewares/upload.middleware";
 
 const authRoutes = express.Router();
 
@@ -42,6 +44,13 @@ authRoutes.patch(
   authenticate,
   validate(updateProfileSchema),
   updateProfileController,
+);
+
+authRoutes.patch(
+  "/change-password",
+  authenticate,
+  validate(changePasswordSchema),
+  changePasswordController,
 );
 
 authRoutes.post(

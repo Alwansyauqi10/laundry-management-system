@@ -39,6 +39,23 @@ export const resetPasswordSchema = z
     path: ["confirmPassword"],
   });
 
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, {
+      message: "Current password is required",
+    }),
+    newPassword: z.string().min(8, {
+      message: "Password must be at least 8 characters",
+    }),
+    confirmPassword: z.string().min(1, {
+      message: "Please confirm your password",
+    }),
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  });
+
 export const verifyEmailSchema = z.object({
   email: z.string().trim().email({
     message: "Please enter a valid email",
@@ -62,3 +79,4 @@ export type ForgotPasswordSchema = z.infer<typeof forgotPasswordSchema>;
 export type ResetPasswordSchema = z.infer<typeof resetPasswordSchema>;
 export type VerifyEmailSchema = z.infer<typeof verifyEmailSchema>;
 export type UpdateProfileSchema = z.infer<typeof updateProfileSchema>;
+export type ChangePasswordSchema = z.infer<typeof changePasswordSchema>;
