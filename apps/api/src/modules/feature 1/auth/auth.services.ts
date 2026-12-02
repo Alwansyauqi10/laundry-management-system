@@ -16,3 +16,5 @@ export {
   forgotPasswordService,
   resetPasswordService,
 } from "./services/password-reset.service";
+
+export { changePasswordService } from "./services/change-password.service";
