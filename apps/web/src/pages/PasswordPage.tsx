@@ -10,7 +10,7 @@ import useChangePassword from "@/hooks/auth/useChangePassword";
 import {
   changePasswordSchema,
   type ChangePasswordSchema,
-} from "@/Schema/feature 1/change-password";
+} from "@/Schema/change-password";
 
 type PasswordFieldProps = {
   id: string;

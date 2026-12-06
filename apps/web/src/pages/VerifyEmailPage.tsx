@@ -8,7 +8,7 @@ import useVerifyEmail from "@/hooks/auth/useVerifyEmail";
 import {
   verifyEmailSchema,
   type VerifyEmailSchema,
-} from "@/Schema/feature 1/verifyEmail";
+} from "@/Schema/verifyEmail";
 
 export default function VerifyEmailPage() {
   const navigate = useNavigate();
@@ -43,7 +43,7 @@ export default function VerifyEmailPage() {
   return (
     <form
       onSubmit={handleSubmit(handleVerify)}
-      className="w-[400px] mx-auto mt-20 border border-gray-200 rounded-xl p-8 space-y-4 shadow-sm"
+      className="w-100 mx-auto mt-20 border border-gray-200 rounded-xl p-8 space-y-4 shadow-sm"
     >
       <h1 className="text-2xl font-semibold">Verify your email</h1>
 

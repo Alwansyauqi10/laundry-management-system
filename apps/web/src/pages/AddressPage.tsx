@@ -1,8 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useAddresses, useDeleteAddress } from "@/hooks/address/useAddresses";
-import type { Address } from "@/lib/feature 1/addess.api";
-import SavedAddressMap from "@/components/SavedAddressMap";
+import type { Address } from "@/lib/addess.api";
 
 function AddressCard({
   address,
@@ -25,7 +24,7 @@ function AddressCard({
 
   return (
     <article className="space-y-4 rounded-2xl border bg-white p-6 shadow-sm">
-      <div className="flex flex-wrap justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="font-semibold text-[#102B55]">
             {address.label || "Saved location"}
@@ -36,20 +35,22 @@ function AddressCard({
             </span>
           )}
         </div>
-        <Button
-          variant="outline"
-          disabled={deleting}
-          onClick={onDelete}
-          className="text-red-600 hover:text-red-700"
-        >
-          {deleting ? "Deleting..." : "Delete"}
-        </Button>
-      </div>
 
-      <SavedAddressMap
-        latitude={address.latitude}
-        longitude={address.longitude}
-      />
+        <div className="flex gap-2">
+          <Button asChild variant="outline">
+            <Link to={`/profile/address/edit/${address.id}`}>Edit</Link>
+          </Button>
+
+          <Button
+            variant="outline"
+            disabled={deleting}
+            onClick={onDelete}
+            className="text-red-600 hover:text-red-700"
+          >
+            {deleting ? "Deleting..." : "Delete"}
+          </Button>
+        </div>
+      </div>
 
       <div className="space-y-1">
         {address.recipient && (
@@ -95,12 +96,14 @@ function AddressPage() {
           <h1 className="text-3xl font-bold text-[#102B55]">Address</h1>
           <p className="mt-1 text-gray-500">Manage your delivery addresses</p>
         </div>
+
         <Button asChild className="bg-[#1557C0] hover:bg-[#1049A5]">
           <Link to="/profile/address/create">+ Create Address</Link>
         </Button>
       </header>
 
       {isLoading && <p className="text-gray-500">Loading addresses...</p>}
+
       {isError && (
         <p className="text-red-500">
           Could not load your addresses. Try again.

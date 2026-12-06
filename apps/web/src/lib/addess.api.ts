@@ -27,6 +27,14 @@ export const createAddress = async (data: CreateAddressData) => {
   return response.data.address;
 };
 
+export const updateAddress = async (id: string, data: CreateAddressData) => {
+  const response = await api.patch<{ address: Address }>(
+    `/addresses/${id}`,
+    data,
+  );
+  return response.data.address;
+};
+
 export const deleteAddress = async (id: string) => {
   const response = await api.delete(`/addresses/${id}`);
   return response.data;

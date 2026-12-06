@@ -1,4 +1,4 @@
-import type { CreateAddressData } from "@/lib/feature 1/addess.api";
+import type { CreateAddressData } from "@/lib/addess.api";
 
 type AddressDetails = Omit<CreateAddressData, "latitude" | "longitude">;
 
