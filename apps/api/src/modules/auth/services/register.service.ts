@@ -1,5 +1,5 @@
-import { prisma } from "../../../../lib/prisma";
-import { sendMail } from "../../../../lib/feature 1/mail";
+import { prisma } from "../../../lib/prisma";
+import { sendMail } from "../../../lib/mail";
 import type { RegisterSchema } from "../auth.validation";
 import { generateVerificationCode, hashVerificationCode } from "./auth.utils";
 

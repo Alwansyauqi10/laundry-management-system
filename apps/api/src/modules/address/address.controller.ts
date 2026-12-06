@@ -1,9 +1,13 @@
 import { Request, Response } from "express";
-import type { CreateAddressSchema } from "./address.validation";
+import type {
+  CreateAddressSchema,
+  UpdateAddressSchema,
+} from "./address.validation";
 import {
   createAddressService,
   deleteAddressService,
   getAddressesService,
+  updateAddressService,
 } from "./address.services";
 
 export const createAddressController = async (req: Request, res: Response) => {
@@ -34,6 +38,22 @@ export const deleteAddressController = async (req: Request, res: Response) => {
     res.status(404).json({
       message:
         error instanceof Error ? error.message : "Unable to delete address",
+    });
+  }
+};
+
+export const updateAddressController = async (req: Request, res: Response) => {
+  try {
+    const address = await updateAddressService(
+      res.locals.userId,
+      req.params.id,
+      req.body as UpdateAddressSchema,
+    );
+    res.status(200).json({ address });
+  } catch (error) {
+    res.status(404).json({
+      message:
+        error instanceof Error ? error.message : "Unable to update address",
     });
   }
 };

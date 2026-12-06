@@ -1,5 +1,8 @@
-import { prisma } from "../../../lib/prisma";
-import type { CreateAddressSchema } from "./address.validation";
+import { prisma } from "../../lib/prisma";
+import type {
+  CreateAddressSchema,
+  UpdateAddressSchema,
+} from "./address.validation";
 
 export const createAddressService = async (
   userId: string,
@@ -42,4 +45,34 @@ export const deleteAddressService = async (
   }
 
   return { message: "Address deleted successfully" };
+};
+
+export const updateAddressService = async (
+  userId: string,
+  addressId: string,
+  data: UpdateAddressSchema,
+) => {
+  const existing = await prisma.address.findFirst({
+    where: { id: addressId, userId, deletedAt: null },
+  });
+
+  if (!existing) {
+    throw new Error("Address not found");
+  }
+
+  const isPrimary = data.isPrimary;
+
+  return prisma.$transaction(async (tx) => {
+    if (isPrimary) {
+      await tx.address.updateMany({
+        where: { userId, deletedAt: null },
+        data: { isPrimary: false },
+      });
+    }
+
+    return tx.address.update({
+      where: { id: addressId },
+      data: { ...data, isPrimary },
+    });
+  });
 };
