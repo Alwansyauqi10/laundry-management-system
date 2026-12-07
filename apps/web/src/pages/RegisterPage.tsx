@@ -3,10 +3,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import useRegister from "@/hooks/auth/useRegister";
-import {
-  registerSchema,
-  type RegisterSchema,
-} from "@/Schema/feature 1/register";
+import { registerSchema, type RegisterSchema } from "@/Schema/register";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
@@ -28,7 +25,7 @@ export default function RegisterPage() {
 
   return (
     <form onSubmit={handleSubmit(handleRegister)}>
-      <div className="w-[400px] mx-auto mt-20 border border-gray-200 rounded-xl p-8 space-y-4 shadow-sm">
+      <div className="w-100 mx-auto mt-20 border border-gray-200 rounded-xl p-8 space-y-4 shadow-sm">
         <h1 className="text-2xl font-semibold">Create your Laundrix account</h1>
         <Label htmlFor="name">Name</Label>
         <Input id="name" {...register("name")} />

@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import useLogin from "@/hooks/auth/useLogin";
-import { loginSchema, type LoginSchema } from "@/Schema/feature 1/login";
+import { loginSchema, type LoginSchema } from "@/Schema/login";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import type { CurrentUser } from "@/hooks/auth/useCurrentUser";
@@ -36,7 +36,7 @@ export default function LoginPage() {
 
   return (
     <form onSubmit={handleSubmit(handleLogin)}>
-      <div className="w-[400px] mx-auto mt-20 border border-gray-200 rounded-xl p-8 space-y-4 shadow-sm">
+      <div className="w-100 mx-auto mt-20 border border-gray-200 rounded-xl p-8 space-y-4 shadow-sm">
         <h1 className="text-2xl font-semibold">Welcome back to Laundrix</h1>
         <Label htmlFor="login-email">Email</Label>
         <Input id="login-email" type="email" {...register("email")} />

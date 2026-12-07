@@ -3,8 +3,8 @@ import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
 import cookieParser from "cookie-parser";
-import { authRoutes } from "./modules/feature 1/auth/auth.routes";
-import { addressRoutes } from "./modules/feature 1/address/address.routes";
+import { authRoutes } from "./modules/auth/auth.routes";
+import { addressRoutes } from "./modules/address/address.routes";
 import userRouter from "./modules/user/user.router";
 import { globalError, notFoundError } from "./utils/errors";
 

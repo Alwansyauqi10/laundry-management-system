@@ -22,4 +22,7 @@ export const createAddressSchema = z.object({
   isPrimary: z.boolean().optional().default(false),
 });
 
+export const updateAddressSchema = createAddressSchema;
+
 export type CreateAddressSchema = z.infer<typeof createAddressSchema>;
+export type UpdateAddressSchema = z.infer<typeof updateAddressSchema>;

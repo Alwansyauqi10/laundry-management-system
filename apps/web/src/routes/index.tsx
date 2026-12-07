@@ -1,21 +1,21 @@
 import { Routes, Route } from "react-router-dom";
 
 // Feature 1
-import Home from "@/pages/feature 1/HomePage";
-import ServicesPage from "@/pages/feature 1/ServicesPage";
-import HowItWorksPage from "@/pages/feature 1/HowItWorksPage";
-import FAQPage from "@/pages/feature 1/FAQPage";
-import ReviewsPage from "@/pages/feature 1/ReviewsPage";
-import RegisterPage from "@/pages/feature 1/RegisterPage";
-import LoginPage from "@/pages/feature 1/LoginPage";
-import VerifyEmailPage from "@/pages/feature 1/VerifyEmailPage";
+import Home from "@/pages/HomePage";
+import ServicesPage from "@/pages/ServicesPage";
+import HowItWorksPage from "@/pages/HowItWorksPage";
+import FAQPage from "@/pages/FAQPage";
+import ReviewsPage from "@/pages/ReviewsPage";
+import RegisterPage from "@/pages/RegisterPage";
+import LoginPage from "@/pages/LoginPage";
+import VerifyEmailPage from "@/pages/VerifyEmailPage";
 import ProtectedRoute from "@/components/ProtectedRoute";
-import ProfilePage from "@/pages/feature 1/ProfilePage";
-import ProfileDetailPage from "@/pages/feature 1/ProfileDetailPage";
-import AddressPage from "@/pages/feature 1/AddressPage";
-import CreateAddressPage from "@/pages/feature 1/CreateAddressPage";
-import ForgotPasswordPage from "@/pages/feature 1/ForgotPasswordPage";
-import ConfirmResetPasswordPage from "@/pages/feature 1/ConfirmResetPasswordPage";
+import ProfilePage from "@/pages/ProfilePage";
+import ProfileDetailPage from "@/pages/ProfileDetailPage";
+import AddressPage from "@/pages/AddressPage";
+import CreateAddressPage from "@/pages/CreateAddressPage";
+import ForgotPasswordPage from "@/pages/ForgotPasswordPage";
+import ConfirmResetPasswordPage from "@/pages/ConfirmResetPasswordPage";
 
 // Feature 3
 import DashboardLayout from "@/layouts/DashboardLayout";
@@ -27,7 +27,8 @@ import DriversPage from "@/pages/feature 3/DriversPage";
 import AdminRoute from "@/components/AdminRoute";
 import AdminDashboardPage from "@/pages/feature 2/AdminDashboardPage";
 import UsersPage from "@/pages/feature 2/UsersPage";
-import PasswordPage from "@/pages/feature 1/PasswordPage";
+import PasswordPage from "@/pages/PasswordPage";
+import EditAddressPage from "@/pages/EditAddressPage";
 
 export default function AppRoutes() {
   return (
@@ -46,6 +47,7 @@ export default function AppRoutes() {
           <Route index element={<ProfileDetailPage />} />
           <Route path="address" element={<AddressPage />} />
           <Route path="address/create" element={<CreateAddressPage />} />
+          <Route path="address/edit/:id" element={<EditAddressPage />} />
           <Route path="password" element={<PasswordPage />} />
         </Route>
       </Route>

@@ -1,9 +1,9 @@
 import argon2 from "argon2";
-import { prisma } from "../../../../lib/prisma";
-import { sendMail } from "../../../../lib/feature 1/mail";
+import { prisma } from "../../../lib/prisma";
+import { sendMail } from "../../../lib/mail";
 import { ForgotPasswordSchema, ResetPasswordSchema } from "../auth.validation";
 import { generateResetToken, hashResetToken } from "./password-reset.utils";
-import { Prisma } from "../../../../generated/prisma/client";
+import { Prisma } from "../../../generated/prisma/client";
 
 const resetExpiry = 15 * 60 * 1000;
 

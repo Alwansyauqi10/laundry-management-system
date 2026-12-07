@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { MapPin, LocateFixed } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import AddressMap, { type Coordinates } from "@/components/AddressMap";
-import type { CreateAddressData } from "@/lib/feature 1/addess.api";
+import type { CreateAddressData } from "@/lib/addess.api";
 import { useCreateAddress } from "@/hooks/address/useAddresses";
 import AddressDetailsForm from "@/components/AddressDetailsForm";
 

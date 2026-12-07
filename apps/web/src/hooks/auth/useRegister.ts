@@ -2,7 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 import api from "@/lib/axios";
 import { toast } from "sonner";
 import axios from "axios";
-import type { RegisterSchema } from "@/Schema/feature 1/register";
+import type { RegisterSchema } from "@/Schema/register";
 
 async function registerUser(values: RegisterSchema) {
   const response = await api.post("/auth/register", values);

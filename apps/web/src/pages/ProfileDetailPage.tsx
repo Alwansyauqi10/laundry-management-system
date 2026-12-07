@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import useCurrentUser from "@/hooks/auth/useCurrentUser";
 import useUpdateProfile from "@/hooks/auth/useUpdateProfile";
-import { profileSchema, type ProfileSchema } from "@/Schema/feature 1/profile";
+import { profileSchema, type ProfileSchema } from "@/Schema/profile";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import useUploadProfilePicture from "@/hooks/auth/useUploadProfilePicture";
