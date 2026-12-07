@@ -18,3 +18,5 @@ export {
 } from "./services/password-reset.service";
 
 export { changePasswordService } from "./services/change-password.service";
+
+export { googleLoginService } from "./services/google-login.service";

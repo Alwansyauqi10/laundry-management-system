@@ -73,6 +73,14 @@ export const updateProfileSchema = z.object({
   phone: z.string().trim().max(20, "Phone number is too long").optional(),
 });
 
+export const googleSchema = z.object({
+  accessToken: z.string().min(1, {
+    message: "Google access token is required",
+  }),
+});
+
+export type GoogleSchema = z.infer<typeof googleSchema>;
+
 export type RegisterSchema = z.infer<typeof registerSchema>;
 export type LoginSchema = z.infer<typeof loginSchema>;
 export type ForgotPasswordSchema = z.infer<typeof forgotPasswordSchema>;

@@ -1,5 +1,5 @@
-import { prisma } from "../../../../lib/prisma";
-import { uploadImage, removeImageByUrl } from "../../../../lib/cloudinary";
+import { prisma } from "../../../lib/prisma";
+import { uploadImage, removeImageByUrl } from "../../../lib/cloudinary";
 import type { UpdateProfileSchema } from "../auth.validation";
 
 async function checkProfileUser(userId: string) {
