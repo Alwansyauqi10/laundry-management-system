@@ -8,6 +8,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import type { CurrentUser } from "@/hooks/auth/useCurrentUser";
 import api from "@/lib/axios";
+import { useGoogleLogin } from "@react-oauth/google";
+import { toast } from "sonner";
 
 export default function LoginPage() {
   const { register, handleSubmit, formState } = useForm<LoginSchema>({
@@ -33,6 +35,26 @@ export default function LoginPage() {
 
   const handleLogin = (values: LoginSchema) =>
     mutate(values, { onSuccess: handleLoginSuccess });
+
+  const handleGoogleSuccess = async (tokenResponse: {
+    access_token: string;
+  }) => {
+    try {
+      await api.post("/auth/google", {
+        accessToken: tokenResponse.access_token,
+      });
+
+      await handleLoginSuccess();
+      toast.success("Google login successful!");
+    } catch {
+      toast.error("Google login failed. Please try again.");
+    }
+  };
+
+  const googleLogin = useGoogleLogin({
+    onSuccess: handleGoogleSuccess,
+    onError: () => toast.error("Google authentication failed."),
+  });
 
   return (
     <form onSubmit={handleSubmit(handleLogin)}>
@@ -62,6 +84,19 @@ export default function LoginPage() {
         </div>
         <Button type="submit" disabled={isPending} className="w-full">
           {isPending ? "Logging in..." : "Log in"}
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          className="w-full"
+          onClick={() => googleLogin()}
+        >
+          <img
+            src="https://www.google.com/favicon.ico"
+            alt="Google"
+            className="w-5 h-5 mr-2"
+          />
+          Continue with Google
         </Button>
         <p className="text-sm text-center">
           Don't have an account?{" "}
