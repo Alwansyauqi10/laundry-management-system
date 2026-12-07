@@ -92,12 +92,40 @@ export default function CreateAddressPage() {
 
   async function handleSave(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!position) return setError("Please select a location on the map.");
+
+    const requiredFields: (keyof AddressDetails)[] = [
+      "label",
+      "recipient",
+      "phone",
+      "address",
+      "province",
+      "city",
+      "district",
+      "postalCode",
+    ];
+
+    const missingField = requiredFields.find(
+      (field) => !String(details[field]).trim(),
+    );
+
+    if (missingField) {
+      setError("Please fill in all required address details.");
+      return;
+    }
+
+    if (!position) {
+      setError("Please select a location on the map.");
+      return;
+    }
+
+    setError("");
+
     await createMutation.mutateAsync({
       ...details,
       latitude: String(position.latitude),
       longitude: String(position.longitude),
     });
+
     navigate("/profile/address");
   }
 

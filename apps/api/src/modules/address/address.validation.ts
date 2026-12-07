@@ -5,18 +5,22 @@ const coordinate = z
   .transform(String)
   .refine((value) => Number.isFinite(Number(value)));
 
-const optionalText = (max: number) =>
-  z.string().trim().max(max).optional().default("");
+const requiredText = (max: number, field: string) =>
+  z
+    .string()
+    .trim()
+    .min(1, { message: `${field} is required` })
+    .max(max, { message: `${field} must not exceed ${max} characters` });
 
 export const createAddressSchema = z.object({
-  label: optionalText(30),
-  recipient: optionalText(100),
-  phone: optionalText(20),
-  address: optionalText(255),
-  province: optionalText(100),
-  city: optionalText(100),
-  district: optionalText(100),
-  postalCode: optionalText(10),
+  label: requiredText(30, "Address label"),
+  recipient: requiredText(100, "Recipient name"),
+  phone: requiredText(20, "Phone number"),
+  address: requiredText(255, "Street address"),
+  province: requiredText(100, "Province"),
+  city: requiredText(100, "City"),
+  district: requiredText(100, "District"),
+  postalCode: requiredText(10, "Postal code"),
   latitude: coordinate,
   longitude: coordinate,
   isPrimary: z.boolean().optional().default(false),

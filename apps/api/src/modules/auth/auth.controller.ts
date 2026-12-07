@@ -7,12 +7,14 @@ import {
   updateProfileService,
   uploadProfilePictureService,
   changePasswordService,
+  googleLoginService,
 } from "./auth.services";
 import type {
   VerifyEmailSchema,
   LoginSchema,
   UpdateProfileSchema,
   ChangePasswordSchema,
+  GoogleSchema,
 } from "./auth.validation";
 import jwt from "jsonwebtoken";
 import { forgotPasswordService, resetPasswordService } from "./auth.services";
@@ -162,6 +164,36 @@ export const changePasswordController = async (req: Request, res: Response) => {
     res.status(400).json({
       message:
         error instanceof Error ? error.message : "Password change failed",
+    });
+  }
+};
+
+export const googleController = async (req: Request, res: Response) => {
+  try {
+    const result = await googleLoginService(req.body as GoogleSchema);
+    const secret = process.env.JWT_SECRET;
+
+    if (!secret) {
+      throw new Error("JWT_SECRET is not configured");
+    }
+
+    const token = jwt.sign({}, secret, {
+      subject: result.user.id,
+      expiresIn: "7d",
+    });
+
+    res.cookie("token", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+      path: "/",
+    });
+
+    res.status(200).json(result);
+  } catch (error) {
+    res.status(401).json({
+      message: error instanceof Error ? error.message : "Google login failed",
     });
   }
 };

@@ -10,6 +10,7 @@ import {
   resetPasswordController,
   uploadProfilePictureController,
   changePasswordController,
+  googleController,
 } from "./auth.controller";
 import { validate } from "./auth.validation.middleware";
 import {
@@ -20,9 +21,10 @@ import {
   forgotPasswordSchema,
   resetPasswordSchema,
   changePasswordSchema,
+  googleSchema,
 } from "./auth.validation";
 import { authenticate } from "./auth.middleware";
-import { handleAvatarUpload } from "../../../middlewares/upload.middleware";
+import { handleAvatarUpload } from "../../middlewares/upload.middleware";
 
 const authRoutes = express.Router();
 
@@ -35,6 +37,8 @@ authRoutes.post(
 );
 
 authRoutes.post("/login", validate(loginSchema), loginController);
+
+authRoutes.post("/google", validate(googleSchema), googleController);
 
 authRoutes.get("/me", authenticate, getMeController);
 authRoutes.post("/logout", logoutController);

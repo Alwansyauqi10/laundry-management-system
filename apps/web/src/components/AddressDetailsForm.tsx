@@ -24,8 +24,12 @@ export default function AddressDetailsForm({
     <div className="grid gap-4 sm:grid-cols-2">
       {fields.map((field) => (
         <label key={field.name} className="space-y-2 text-sm font-medium">
-          <span className="text-[#102B55]">{field.label}</span>
+          <span className="text-[#102B55]">
+            {field.label} <span className="text-red-500">*</span>
+          </span>
           <input
+            required
+            type={field.name === "phone" ? "tel" : "text"}
             value={String(value[field.name] ?? "")}
             onChange={(event) => onChange(field.name, event.target.value)}
             className="w-full rounded-lg border px-3 py-2.5 outline-none focus:border-[#1557C0]"

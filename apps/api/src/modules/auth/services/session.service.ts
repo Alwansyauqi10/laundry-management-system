@@ -1,5 +1,5 @@
 import argon2 from "argon2";
-import { prisma } from "../../../../lib/prisma";
+import { prisma } from "../../../lib/prisma";
 import type { LoginSchema } from "../auth.validation";
 
 async function findLoginUser(email: string) {

@@ -1,5 +1,5 @@
 import argon2 from "argon2";
-import { prisma } from "../../../../lib/prisma";
+import { prisma } from "../../../lib/prisma";
 import type { VerifyEmailSchema } from "../auth.validation";
 import { hashVerificationCode } from "./auth.utils";
 
