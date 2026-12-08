@@ -25,10 +25,11 @@ import DriversPage from "@/pages/feature 3/DriversPage";
 
 // feature 2
 import AdminRoute from "@/components/AdminRoute";
-import AdminDashboardPage from "@/pages/feature 2/AdminDashboardPage";
-import UsersPage from "@/pages/feature 2/UsersPage";
+import AdminDashboardPage from "@/pages/AdminDashboardPage";
+import UsersPage from "@/pages/UsersPage";
 import PasswordPage from "@/pages/PasswordPage";
 import EditAddressPage from "@/pages/EditAddressPage";
+import OutletsPage from "@/pages/OutletsPage";
 
 export default function AppRoutes() {
   return (
@@ -63,10 +64,15 @@ export default function AppRoutes() {
         <Route path="drivers" element={<DriversPage />} />
       </Route>
       {/* Feature 2 - Admin Dashboard */}
-      <Route element={<AdminRoute />}>
+      <Route element={<AdminRoute roles={["SUPER_ADMIN", "OUTLET_ADMIN"]} />}>
         <Route element={<DashboardLayout />}>
           <Route path="admin" element={<AdminDashboardPage />} />
+        </Route>
+      </Route>
+      <Route element={<AdminRoute roles={["SUPER_ADMIN"]} />}>
+        <Route element={<DashboardLayout />}>
           <Route path="users" element={<UsersPage />} />
+          <Route path="outlets" element={<OutletsPage />} />
         </Route>
       </Route>
       {/* 404 */}

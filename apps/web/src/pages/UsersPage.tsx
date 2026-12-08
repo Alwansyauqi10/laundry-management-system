@@ -10,7 +10,7 @@ import {
   useUpdateEmployee,
   useUsers,
 } from "@/hooks/user/useUsers";
-import type { EmployeeData, User } from "@/lib/feature 2/user.api";
+import type { EmployeeData, User } from "@/lib/user.api";
 
 function getSortParams(sort: string) {
   if (sort === "oldest") {

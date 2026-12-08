@@ -8,7 +8,7 @@ import {
   updateEmployee,
   type EmployeeData,
   type UserListParams,
-} from "@/lib/feature 2/user.api";
+} from "@/lib/user.api";
 
 const userKey = ["users"];
 
