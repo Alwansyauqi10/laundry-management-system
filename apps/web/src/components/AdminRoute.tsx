@@ -2,7 +2,9 @@ import { isAxiosError } from "axios";
 import { Link, Navigate, Outlet } from "react-router-dom";
 import useCurrentUser from "@/hooks/auth/useCurrentUser";
 
-const ADMIN_ROLES = ["SUPER_ADMIN", "OUTLET_ADMIN"];
+interface AdminRouteProps {
+  roles: string[];
+}
 
 function isUnauthorized(error: unknown) {
   if (isAxiosError(error) && error.response) {
@@ -12,7 +14,7 @@ function isUnauthorized(error: unknown) {
   return false;
 }
 
-export default function AdminRoute() {
+export default function AdminRoute({ roles }: AdminRouteProps) {
   const currentUserQuery = useCurrentUser();
   const user = currentUserQuery.data;
 
@@ -32,13 +34,13 @@ export default function AdminRoute() {
     );
   }
 
-  if (!ADMIN_ROLES.includes(user.role)) {
+  if (!roles.includes(user.role)) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-50 p-6">
         <div className="max-w-md rounded-2xl border bg-white p-8 text-center">
           <h1 className="text-2xl font-bold text-[#102B55]">Access denied</h1>
           <p className="mt-2 text-gray-500">
-            Only admin accounts can open the admin dashboard.
+            Your account is not allowed to open this page.
           </p>
           <Link
             to="/"

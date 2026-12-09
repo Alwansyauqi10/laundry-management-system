@@ -6,6 +6,7 @@ import cookieParser from "cookie-parser";
 import { authRoutes } from "./modules/auth/auth.routes";
 import { addressRoutes } from "./modules/address/address.routes";
 import userRouter from "./modules/user/user.router";
+import outletRouter from "./modules/outlet/outlet.router";
 import { globalError, notFoundError } from "./utils/errors";
 
 const app = express();
@@ -44,6 +45,7 @@ app.get("/api/health", (_req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/addresses", addressRoutes);
 app.use("/api/users", userRouter);
+app.use("/api/outlets", outletRouter);
 
 app.use(notFoundError);
 app.use(globalError);

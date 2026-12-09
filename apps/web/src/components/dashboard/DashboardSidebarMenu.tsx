@@ -4,6 +4,7 @@ import {
   Shirt,
   Truck,
   Users,
+  Store
 } from "lucide-react";
 
 export const dashboardSidebarMenu = [
@@ -17,6 +18,12 @@ export const dashboardSidebarMenu = [
     label: "User Management",
     path: "/users",
     icon: Users,
+    roles: ["SUPER_ADMIN"],
+  },
+  {
+    label: "Outlet Management",
+    path: "/outlets",
+    icon: Store,
     roles: ["SUPER_ADMIN"],
   },
   {
