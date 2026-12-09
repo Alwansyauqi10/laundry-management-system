@@ -7,12 +7,12 @@ import type {
   EmployeeData,
   EmployeeRole,
   User,
-} from "@/lib/feature 2/user.api";
+} from "@/lib/user.api";
 import {
   createEmployeeSchema,
   updateEmployeeSchema,
   type EmployeeSchema,
-} from "@/Schema/feature 2/user";
+} from "@/Schema/user";
 
 interface UserFormProps {
   user: User | null;

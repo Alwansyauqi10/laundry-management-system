@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import type { User } from "@/lib/feature 2/user.api";
+import type { User } from "@/lib/user.api";
 
 interface UserTableProps {
   users: User[];
