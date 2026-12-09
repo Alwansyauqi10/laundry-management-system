@@ -9,6 +9,7 @@ export type CurrentUser = {
   avatar: string | null;
   role: string;
   isVerified: boolean;
+  provider: "CREDENTIAL" | "GOOGLE";
 };
 
 async function fetchCurrentUser(): Promise<CurrentUser> {

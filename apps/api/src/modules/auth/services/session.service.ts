@@ -42,6 +42,7 @@ const currentUserSelect = {
   avatar: true,
   role: true,
   isVerified: true,
+  provider: true,
   deletedAt: true,
 };
 

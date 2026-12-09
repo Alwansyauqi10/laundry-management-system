@@ -29,6 +29,8 @@ import AdminDashboardPage from "@/pages/AdminDashboardPage";
 import UsersPage from "@/pages/UsersPage";
 import PasswordPage from "@/pages/PasswordPage";
 import EditAddressPage from "@/pages/EditAddressPage";
+import EmailPage from "@/pages/EmailPage";
+import VerifyChangeEmailPage from "@/pages/VerifyEmailChangePage";
 import OutletsPage from "@/pages/OutletsPage";
 
 export default function AppRoutes() {
@@ -50,6 +52,11 @@ export default function AppRoutes() {
           <Route path="address/create" element={<CreateAddressPage />} />
           <Route path="address/edit/:id" element={<EditAddressPage />} />
           <Route path="password" element={<PasswordPage />} />
+          <Route path="email" element={<EmailPage />} />
+          <Route
+            path="verify-change-email"
+            element={<VerifyChangeEmailPage />}
+          />
         </Route>
       </Route>
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
