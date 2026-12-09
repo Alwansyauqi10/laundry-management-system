@@ -56,6 +56,21 @@ export const changePasswordSchema = z
     path: ["confirmPassword"],
   });
 
+export const changeEmailSchema = z.object({
+  email: z.string().trim().email({
+    message: "Please enter a valid email",
+  }),
+});
+
+export const verifyChangeEmailSchema = z.object({
+  code: z.string().regex(/^\d{6}$/, {
+    message: "Verification code must be 6 digits",
+  }),
+});
+
+export type ChangeEmailSchema = z.infer<typeof changeEmailSchema>;
+export type VerifyChangeEmailSchema = z.infer<typeof verifyChangeEmailSchema>;
+
 export const verifyEmailSchema = z.object({
   email: z.string().trim().email({
     message: "Please enter a valid email",

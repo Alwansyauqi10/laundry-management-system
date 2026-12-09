@@ -15,6 +15,8 @@ import type {
   UpdateProfileSchema,
   ChangePasswordSchema,
   GoogleSchema,
+  VerifyChangeEmailSchema,
+  ChangeEmailSchema,
 } from "./auth.validation";
 import jwt from "jsonwebtoken";
 import { forgotPasswordService, resetPasswordService } from "./auth.services";
@@ -22,6 +24,10 @@ import type {
   ForgotPasswordSchema,
   ResetPasswordSchema,
 } from "./auth.validation";
+import {
+  requestChangeEmailService,
+  verifyChangeEmailService,
+} from "./services/change-email.service";
 
 export const registerController = async (req: Request, res: Response) => {
   const result = await registerService(req.body);
@@ -194,6 +200,47 @@ export const googleController = async (req: Request, res: Response) => {
   } catch (error) {
     res.status(401).json({
       message: error instanceof Error ? error.message : "Google login failed",
+    });
+  }
+};
+
+export const requestChangeEmailController = async (
+  req: Request,
+  res: Response,
+) => {
+  try {
+    const result = await requestChangeEmailService(
+      res.locals.userId,
+      req.body as ChangeEmailSchema,
+    );
+    res.status(200).json(result);
+  } catch (error) {
+    res.status(400).json({
+      message: error instanceof Error ? error.message : "Email change failed",
+    });
+  }
+};
+
+export const verifyChangeEmailController = async (
+  req: Request,
+  res: Response,
+) => {
+  try {
+    const result = await verifyChangeEmailService(
+      res.locals.userId,
+      req.body as VerifyChangeEmailSchema,
+    );
+    res.clearCookie("token", {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+    });
+    res.status(200).json(result);
+  } catch (error) {
+    res.status(400).json({
+      message:
+        error instanceof Error ? error.message : "Email verification failed",
     });
   }
 };

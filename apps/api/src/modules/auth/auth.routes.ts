@@ -11,6 +11,8 @@ import {
   uploadProfilePictureController,
   changePasswordController,
   googleController,
+  requestChangeEmailController,
+  verifyChangeEmailController,
 } from "./auth.controller";
 import { validate } from "./auth.validation.middleware";
 import {
@@ -22,6 +24,8 @@ import {
   resetPasswordSchema,
   changePasswordSchema,
   googleSchema,
+  changeEmailSchema,
+  verifyChangeEmailSchema,
 } from "./auth.validation";
 import { authenticate } from "./auth.middleware";
 import { handleAvatarUpload } from "../../middlewares/upload.middleware";
@@ -74,6 +78,20 @@ authRoutes.post(
   authenticate,
   handleAvatarUpload,
   uploadProfilePictureController,
+);
+
+authRoutes.post(
+  "/change-email",
+  authenticate,
+  validate(changeEmailSchema),
+  requestChangeEmailController,
+);
+
+authRoutes.post(
+  "/verify-change-email",
+  authenticate,
+  validate(verifyChangeEmailSchema),
+  verifyChangeEmailController,
 );
 
 export { authRoutes };
