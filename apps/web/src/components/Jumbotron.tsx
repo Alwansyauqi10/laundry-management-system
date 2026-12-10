@@ -31,7 +31,7 @@ function Jumbotron() {
               asChild
               className="bg-[#1557C0] px-6 py-6 text-white hover:bg-[#1049A5]"
             >
-              <Link to="/register">
+              <Link to="/orders">
                 Book Laundry Now
                 <ArrowRight size={18} />
               </Link>

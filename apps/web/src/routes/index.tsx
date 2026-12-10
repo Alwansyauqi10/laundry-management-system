@@ -32,6 +32,7 @@ import EditAddressPage from "@/pages/EditAddressPage";
 import EmailPage from "@/pages/EmailPage";
 import VerifyChangeEmailPage from "@/pages/VerifyEmailChangePage";
 import OutletsPage from "@/pages/OutletsPage";
+import OrdersPage from "@/pages/OrdersPage";
 
 export default function AppRoutes() {
   return (
@@ -46,6 +47,7 @@ export default function AppRoutes() {
       <Route path="/verify-email" element={<VerifyEmailPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route element={<ProtectedRoute />}>
+        {/* Profile Routes */}
         <Route path="/profile" element={<ProfilePage />}>
           <Route index element={<ProfileDetailPage />} />
           <Route path="address" element={<AddressPage />} />
@@ -58,6 +60,9 @@ export default function AppRoutes() {
             element={<VerifyChangeEmailPage />}
           />
         </Route>
+
+        {/* Orders Route */}
+        <Route path="/orders" element={<OrdersPage />} />
       </Route>
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route
