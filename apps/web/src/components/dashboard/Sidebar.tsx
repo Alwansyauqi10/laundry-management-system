@@ -1,4 +1,3 @@
-
 import { Link, NavLink } from "react-router-dom";
 import type { DashboardSidebarMenuItem } from "./DashboardSidebarMenu";
 
@@ -29,6 +28,7 @@ const Sidebar = ({ menuItems }: SidebarProps) => {
             <NavLink
               key={item.path}
               to={item.path}
+              end
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
                   isActive
@@ -46,9 +46,7 @@ const Sidebar = ({ menuItems }: SidebarProps) => {
 
       {/* Footer */}
       <div className="shrink-0 border-t border-white/10 px-6 py-4">
-        <p className="text-xs text-blue-200">
-          © 2026 Laundrix
-        </p>
+        <p className="text-xs text-blue-200">© 2026 Laundrix</p>
       </div>
     </aside>
   );

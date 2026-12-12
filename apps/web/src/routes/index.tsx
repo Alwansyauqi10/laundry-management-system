@@ -22,6 +22,8 @@ import DashboardLayout from "@/layouts/DashboardLayout";
 import WorkersPage from "@/pages/feature 3/WorkersPage";
 import AttendancePage from "@/pages/feature 3/AttendancePage";
 import DriversPage from "@/pages/feature 3/DriversPage";
+import WorkerDashboardPage from "@/pages/feature 3/WorkerDashboardPage";
+import DriverDashboardPage from "@/pages/feature 3/DriverDashboardPage";
 
 // feature 2
 import AdminRoute from "@/components/AdminRoute";
@@ -33,6 +35,7 @@ import EmailPage from "@/pages/EmailPage";
 import VerifyChangeEmailPage from "@/pages/VerifyEmailChangePage";
 import OutletsPage from "@/pages/OutletsPage";
 import OrdersPage from "@/pages/OrdersPage";
+import RoleRoute from "@/components/RoleRoute";
 
 export default function AppRoutes() {
   return (
@@ -69,12 +72,27 @@ export default function AppRoutes() {
         path="/confirm-reset-password"
         element={<ConfirmResetPasswordPage />}
       />
-      {/* Feature 3 - Dashboard */}
-      <Route element={<DashboardLayout />}>
-        <Route path="workers" element={<WorkersPage />} />
-        <Route path="attendance" element={<AttendancePage />} />
-        <Route path="drivers" element={<DriversPage />} />
+
+      {/* Feature 3 - Worker & Driver */}
+
+      {/* Worker Routes */}
+      <Route element={<RoleRoute allowedRoles={["WORKER"]} />}>
+        <Route element={<DashboardLayout />}>
+          <Route path="/workers" element={<WorkerDashboardPage />} />
+          <Route path="/workers/attendance" element={<AttendancePage />} />
+          <Route path="/workers/management" element={<WorkersPage />} />
+        </Route>
       </Route>
+
+      {/* Driver Routes */}
+      <Route element={<RoleRoute allowedRoles={["DRIVER"]} />}>
+        <Route element={<DashboardLayout />}>
+          <Route path="/drivers" element={<DriverDashboardPage />} />
+          <Route path="/drivers/attendance" element={<AttendancePage />} />
+          <Route path="/drivers/management" element={<DriversPage />} />
+        </Route>
+      </Route>
+
       {/* Feature 2 - Admin Dashboard */}
       <Route element={<AdminRoute roles={["SUPER_ADMIN", "OUTLET_ADMIN"]} />}>
         <Route element={<DashboardLayout />}>
