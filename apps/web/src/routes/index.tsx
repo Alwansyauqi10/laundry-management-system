@@ -1,37 +1,38 @@
-import { Routes, Route } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 
 // Feature 1
-import Home from "@/pages/HomePage";
-import ServicesPage from "@/pages/ServicesPage";
-import HowItWorksPage from "@/pages/HowItWorksPage";
-import FAQPage from "@/pages/FAQPage";
-import ReviewsPage from "@/pages/ReviewsPage";
-import RegisterPage from "@/pages/RegisterPage";
-import LoginPage from "@/pages/LoginPage";
-import VerifyEmailPage from "@/pages/VerifyEmailPage";
 import ProtectedRoute from "@/components/ProtectedRoute";
-import ProfilePage from "@/pages/ProfilePage";
-import ProfileDetailPage from "@/pages/ProfileDetailPage";
 import AddressPage from "@/pages/AddressPage";
-import CreateAddressPage from "@/pages/CreateAddressPage";
-import ForgotPasswordPage from "@/pages/ForgotPasswordPage";
 import ConfirmResetPasswordPage from "@/pages/ConfirmResetPasswordPage";
+import CreateAddressPage from "@/pages/CreateAddressPage";
+import FAQPage from "@/pages/FAQPage";
+import ForgotPasswordPage from "@/pages/ForgotPasswordPage";
+import Home from "@/pages/HomePage";
+import HowItWorksPage from "@/pages/HowItWorksPage";
+import LoginPage from "@/pages/LoginPage";
+import ProfileDetailPage from "@/pages/ProfileDetailPage";
+import ProfilePage from "@/pages/ProfilePage";
+import RegisterPage from "@/pages/RegisterPage";
+import ReviewsPage from "@/pages/ReviewsPage";
+import ServicesPage from "@/pages/ServicesPage";
+import VerifyEmailPage from "@/pages/VerifyEmailPage";
 
 // Feature 3
 import DashboardLayout from "@/layouts/DashboardLayout";
-import WorkersPage from "@/pages/feature 3/WorkersPage";
 import AttendancePage from "@/pages/feature 3/AttendancePage";
 import DriversPage from "@/pages/feature 3/DriversPage";
+import WorkersPage from "@/pages/feature 3/WorkersPage";
 
 // feature 2
 import AdminRoute from "@/components/AdminRoute";
 import AdminDashboardPage from "@/pages/AdminDashboardPage";
-import UsersPage from "@/pages/UsersPage";
-import PasswordPage from "@/pages/PasswordPage";
 import EditAddressPage from "@/pages/EditAddressPage";
 import EmailPage from "@/pages/EmailPage";
-import VerifyChangeEmailPage from "@/pages/VerifyEmailChangePage";
+import OrdersPage from "@/pages/OrdersPage";
 import OutletsPage from "@/pages/OutletsPage";
+import PasswordPage from "@/pages/PasswordPage";
+import UsersPage from "@/pages/UsersPage";
+import VerifyChangeEmailPage from "@/pages/VerifyEmailChangePage";
 import OrdersPage from "@/pages/OrdersPage";
 
 export default function AppRoutes() {
