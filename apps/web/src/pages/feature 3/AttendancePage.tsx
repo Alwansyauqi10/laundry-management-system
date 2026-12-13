@@ -1,774 +1,602 @@
-import { useMemo, useState } from "react";
 import {
   CalendarDays,
-  CalendarCheck,
-  Clock3,
   CheckCircle2,
-  XCircle,
+  CircleAlert,
+  Clock3,
   LogIn,
   LogOut,
   Search,
-  ChevronLeft,
-  ChevronRight,
-  RotateCcw,
 } from "lucide-react";
 
-import AttendanceBottomNav from "@/components/dashboard/AttendanceBottomNav";
+import { useAttendance } from "@/hooks/attendance/useAttendance";
 
 import {
-  Pagination,
-  PaginationContent,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from "@/components/ui/pagination";
+  formatDate,
+  formatDuration,
+  formatTime,
+  getMonthLabel,
+} from "@/features/attendance/attendance.utils";
 
-// ==========================================
-// TYPES
-// ==========================================
+import type { AttendanceStatus } from "@/features/attendance/attendance.types";
 
-type AttendanceStatus = "Present" | "Late" | "Absent";
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
-type AttendanceRecord = {
-  id: number;
-  date: string;
-  checkIn: string;
-  checkOut: string;
-  workingHours: string;
-  status: AttendanceStatus;
-};
+import { Button } from "@/components/ui/button";
 
-// ==========================================
-// MOCK DATA
-// ==========================================
+export default function AttendancePage() {
+  const {
+    attendance,
+    todayAttendance,
 
-const mockAttendance: AttendanceRecord[] = [
-  {
-    id: 1,
-    date: "2026-11-27",
-    checkIn: "08:02 AM",
-    checkOut: "05:00 PM",
-    workingHours: "8h 58m",
-    status: "Present",
-  },
-  {
-    id: 2,
-    date: "2026-11-26",
-    checkIn: "08:15 AM",
-    checkOut: "05:10 PM",
-    workingHours: "8h 55m",
-    status: "Late",
-  },
-  {
-    id: 3,
-    date: "2026-11-25",
-    checkIn: "-",
-    checkOut: "-",
-    workingHours: "-",
-    status: "Absent",
-  },
-  {
-    id: 4,
-    date: "2026-11-24",
-    checkIn: "08:00 AM",
-    checkOut: "05:00 PM",
-    workingHours: "9h 00m",
-    status: "Present",
-  },
-  {
-    id: 5,
-    date: "2026-11-23",
-    checkIn: "08:05 AM",
-    checkOut: "05:00 PM",
-    workingHours: "8h 55m",
-    status: "Present",
-  },
-  {
-    id: 6,
-    date: "2026-11-22",
-    checkIn: "08:20 AM",
-    checkOut: "05:00 PM",
-    workingHours: "8h 40m",
-    status: "Late",
-  },
-  {
-    id: 7,
-    date: "2026-11-21",
-    checkIn: "07:55 AM",
-    checkOut: "05:00 PM",
-    workingHours: "9h 05m",
-    status: "Present",
-  },
-  {
-    id: 8,
-    date: "2026-11-20",
-    checkIn: "-",
-    checkOut: "-",
-    workingHours: "-",
-    status: "Absent",
-  },
-  {
-    id: 9,
-    date: "2026-11-19",
-    checkIn: "08:03 AM",
-    checkOut: "05:00 PM",
-    workingHours: "8h 57m",
-    status: "Present",
-  },
-  {
-    id: 10,
-    date: "2026-11-18",
-    checkIn: "08:10 AM",
-    checkOut: "05:00 PM",
-    workingHours: "8h 50m",
-    status: "Late",
-  },
-];
+    loading,
+    submitting,
+    error,
 
-const ITEMS_PER_PAGE = 5;
+    confirmation,
+    setConfirmation,
 
-// ==========================================
-// HELPERS
-// ==========================================
+    search,
+    setSearch,
 
-const formatDate = (date: string) => {
-  return new Intl.DateTimeFormat("en-GB", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  }).format(new Date(`${date}T00:00:00`));
-};
+    statusFilter,
+    setStatusFilter,
 
-const getTodayDate = () => {
-  return new Date().toISOString().slice(0, 10);
-};
+    monthFilter,
+    setMonthFilter,
 
-const getCurrentTime = () => {
-  return new Date().toLocaleTimeString("en-US", {
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-};
+    currentPage,
+    setCurrentPage,
 
-const getStatusStyle = (status: AttendanceStatus) => {
-  switch (status) {
-    case "Present":
-      return "bg-green-100 text-green-700";
+    totalRecords,
+    totalPages,
 
-    case "Late":
-      return "bg-amber-100 text-amber-700";
+    isCheckedIn,
+    isCheckedOut,
 
-    case "Absent":
-      return "bg-red-100 text-red-600";
+    handleClockIn,
+    handleClockOut,
+  } = useAttendance();
 
-    default:
-      return "bg-slate-100 text-slate-600";
-  }
-};
+  const checkoutTime = new Date().toISOString();
 
-// ==========================================
-// COMPONENT
-// ==========================================
+  const estimatedWorkingHours = todayAttendance?.clockInAt
+    ? formatDuration(todayAttendance.clockInAt, checkoutTime)
+    : "-";
 
-const AttendancePage = () => {
-  // Today's Attendance
-  const [checkInTime, setCheckInTime] = useState<string | null>(null);
-  const [checkOutTime, setCheckOutTime] = useState<string | null>(null);
-
-  // History Filters
-  const [searchQuery, setSearchQuery] = useState("");
-  const [statusFilter, setStatusFilter] = useState("All");
-  const [selectedMonth, setSelectedMonth] = useState("2026-11");
-  const [currentPage, setCurrentPage] = useState(1);
-
-  // Today's Status
-  const attendanceStatus = checkOutTime
-    ? "completed"
-    : checkInTime
-      ? "working"
-      : "not-checked-in";
-
-  const today = getTodayDate();
-
-  const todayLabel = new Intl.DateTimeFormat("en-GB", {
+  const currentDate = new Date().toLocaleDateString("en-US", {
     weekday: "long",
-    day: "2-digit",
+    day: "numeric",
     month: "long",
     year: "numeric",
-  }).format(new Date());
+    timeZone: "Asia/Jakarta",
+  });
 
-  // ==========================================
-  // CHECK IN / CHECK OUT
-  // ==========================================
-
-  const handleCheckIn = () => {
-    setCheckInTime(getCurrentTime());
-  };
-
-  const handleCheckOut = () => {
-    if (!checkInTime || checkOutTime) return;
-
-    setCheckOutTime(getCurrentTime());
-  };
-
-  // ==========================================
-  // FILTER HISTORY
-  // ==========================================
-
-  const filteredAttendance = useMemo(() => {
-    return mockAttendance.filter((record) => {
-      const matchesSearch =
-        formatDate(record.date)
-          .toLowerCase()
-          .includes(searchQuery.toLowerCase()) ||
-        record.status.toLowerCase().includes(searchQuery.toLowerCase());
-
-      const matchesStatus =
-        statusFilter === "All" || record.status === statusFilter;
-
-      const matchesMonth =
-        selectedMonth === "" || record.date.startsWith(selectedMonth);
-
-      return matchesSearch && matchesStatus && matchesMonth;
-    });
-  }, [searchQuery, statusFilter, selectedMonth]);
-
-  // ==========================================
-  // PAGINATION
-  // ==========================================
-
-  const totalPages = Math.ceil(filteredAttendance.length / ITEMS_PER_PAGE);
-
-  const paginatedAttendance = filteredAttendance.slice(
-    (currentPage - 1) * ITEMS_PER_PAGE,
-    currentPage * ITEMS_PER_PAGE,
-  );
+  const monthLabel = getMonthLabel(monthFilter);
 
   const startRecord =
-    filteredAttendance.length === 0
-      ? 0
-      : (currentPage - 1) * ITEMS_PER_PAGE + 1;
+    totalRecords === 0 ? 0 : (currentPage - 1) * 10 + 1;
 
-  const endRecord = Math.min(
-    currentPage * ITEMS_PER_PAGE,
-    filteredAttendance.length,
+  const endRecord = Math.min(currentPage * 10, totalRecords);
+
+  const statusBadge = (completed: boolean) => (
+    <span
+      className={`rounded-full px-3 py-1 text-xs font-semibold ${
+        completed
+          ? "bg-green-100 text-green-700"
+          : "bg-amber-100 text-amber-700"
+      }`}
+    >
+      {completed ? "Completed" : "Incomplete"}
+    </span>
   );
 
-  const handleResetFilter = () => {
-    setSearchQuery("");
-    setStatusFilter("All");
-    setSelectedMonth("2026-11");
-    setCurrentPage(1);
-  };
-
-  const handleSearch = (value: string) => {
-    setSearchQuery(value);
-    setCurrentPage(1);
-  };
-
-  const handleStatusFilter = (value: string) => {
-    setStatusFilter(value);
-    setCurrentPage(1);
-  };
-
-  const handleMonthFilter = (value: string) => {
-    setSelectedMonth(value);
-    setCurrentPage(1);
-  };
-
-  // ==========================================
-  // RENDER
-  // ==========================================
-
   return (
-    <>
-      <main className="min-h-screen space-y-6 bg-[#F8FAFC] pb-20 lg:pb-5">
-        {/* ================================== */}
-        {/* PAGE HEADER */}
-        {/* ================================== */}
+    <div className="space-y-6">
+      {/* Page Header */}
+      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900">
+            Attendance
+          </h1>
 
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight text-[#0F172A]">
-              Attendance
-            </h1>
-
-            {/* <p className="mt-1 text-sm text-slate-500">
-              Manage your daily attendance and view your attendance history.
-            </p> */}
-          </div>
-
-          <div className="flex items-center gap-2 text-sm text-slate-600">
-            <CalendarDays size={17} className="text-[#0F4C81]" />
-            <span>{todayLabel}</span>
-          </div>
+          <p className="mt-1 text-sm text-slate-500">
+            Manage your daily attendance and review your history.
+          </p>
         </div>
 
-        {/* ================================== */}
-        {/* TODAY'S ATTENDANCE + OVERVIEW */}
-        {/* ================================== */}
+        <div className="flex items-center gap-2 text-sm text-slate-500">
+          <CalendarDays size={18} className="text-blue-700" />
+          <span>{currentDate}</span>
+        </div>
+      </div>
 
-        <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1.1fr_0.9fr]">
-          {/* TODAY'S ATTENDANCE */}
+      {/* Error Message */}
+      {error && (
+        <div className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          <CircleAlert size={18} />
+          {error}
+        </div>
+      )}
 
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-base font-bold text-slate-900">
-                Today's Attendance
-              </h2>
+      {/* Today's Attendance */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="mb-5">
+          <h2 className="text-lg font-semibold text-slate-900">
+            Today's Attendance
+          </h2>
 
-              {attendanceStatus === "not-checked-in" && (
-                <span className="rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-600">
-                  ● Not Checked In
-                </span>
-              )}
-
-              {attendanceStatus === "working" && (
-                <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700">
-                  ● Currently Working
-                </span>
-              )}
-
-              {attendanceStatus === "completed" && (
-                <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
-                  ● Completed
-                </span>
-              )}
-            </div>
-
-            {/* Scheduled Working Hours */}
-
-            <div className="mt-5">
-              <h3 className="text-3xl font-bold tracking-tight text-[#0F172A]">
-                08:00 AM
-              </h3>
-
-              <p className="mt-1 text-xs text-slate-500">
-                Scheduled working hours
-              </p>
-            </div>
-
-            {/* Check In / Check Out Cards */}
-
-            <div className="mt-5 grid grid-cols-2 gap-3">
-              <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-                <div className="flex items-center gap-2 text-[#0F4C81]">
-                  <CalendarCheck size={18} />
-
-                  <span className="text-xs font-semibold text-slate-700">
-                    Check In
-                  </span>
-                </div>
-
-                <p className="mt-3 text-lg font-bold text-slate-900">
-                  {checkInTime || "--:--"}
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-                <div className="flex items-center gap-2 text-[#0F4C81]">
-                  <Clock3 size={18} />
-
-                  <span className="text-xs font-semibold text-slate-700">
-                    Check Out
-                  </span>
-                </div>
-
-                <p className="mt-3 text-lg font-bold text-slate-900">
-                  {checkOutTime || "--:--"}
-                </p>
-              </div>
-            </div>
-
-            {/* ACTION BUTTON */}
-
-            <div className="mt-5">
-              {attendanceStatus === "not-checked-in" && (
-                <button
-                  type="button"
-                  onClick={handleCheckIn}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0F4C81] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0B3B65]"
-                >
-                  <LogIn size={17} />
-                  Check In Now
-                </button>
-              )}
-
-              {attendanceStatus === "working" && (
-                <button
-                  type="button"
-                  onClick={handleCheckOut}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#2563EB] bg-white px-4 py-3 text-sm font-semibold text-[#2563EB] transition hover:bg-blue-50"
-                >
-                  <LogOut size={17} />
-                  Check Out
-                </button>
-              )}
-
-              {attendanceStatus === "completed" && (
-                <div className="flex w-full items-center justify-center gap-2 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm font-semibold text-green-700">
-                  <CheckCircle2 size={18} />
-                  Attendance Completed
-                </div>
-              )}
-            </div>
-          </section>
-
-          {/* ATTENDANCE OVERVIEW */}
-
-          <section className="flex min-h-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:min-h-[350px] md:p-6">
-            {/* HEADER */}
-            <div className="mb-5">
-              <h2 className="text-base font-bold text-slate-900">
-                Attendance Overview
-              </h2>
-
-              <p className="mt-1 text-xs text-slate-500">
-                Your attendance summary this month
-              </p>
-            </div>
-
-            {/* STATISTICS */}
-            <div className="grid flex-1 grid-cols-1 content-start gap-3 sm:grid-cols-3 sm:content-center">
-              {/* PRESENT */}
-              <div className="flex min-h-[76px] items-center gap-3 rounded-xl border border-green-100 bg-green-50 p-3 transition-colors hover:bg-green-100/70 sm:min-h-[140px] sm:flex-col sm:items-start sm:justify-center sm:gap-3 sm:p-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-500 text-white">
-                  <CheckCircle2 size={21} />
-                </div>
-
-                <div className="min-w-0 flex-1 sm:flex-none">
-                  <p className="text-xs font-semibold text-slate-700">
-                    Present
-                  </p>
-
-                  <h3 className="mt-1 text-2xl font-bold leading-none text-slate-900">
-                    18
-                  </h3>
-                </div>
-
-                <span className="shrink-0 text-xs font-semibold text-green-700 sm:mt-1">
-                  +12%
-                </span>
-              </div>
-
-              {/* LATE */}
-              <div className="flex min-h-[76px] items-center gap-3 rounded-xl border border-amber-100 bg-amber-50 p-3 transition-colors hover:bg-amber-100/70 sm:min-h-[140px] sm:flex-col sm:items-start sm:justify-center sm:gap-3 sm:p-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-white">
-                  <Clock3 size={21} />
-                </div>
-
-                <div className="min-w-0 flex-1 sm:flex-none">
-                  <p className="text-xs font-semibold text-slate-700">Late</p>
-
-                  <h3 className="mt-1 text-2xl font-bold leading-none text-slate-900">
-                    2
-                  </h3>
-                </div>
-
-                <span className="shrink-0 text-xs font-semibold text-amber-700 sm:mt-1">
-                  -33%
-                </span>
-              </div>
-
-              {/* ABSENT */}
-              <div className="flex min-h-[76px] items-center gap-3 rounded-xl border border-red-100 bg-red-50 p-3 transition-colors hover:bg-red-100/70 sm:min-h-[140px] sm:flex-col sm:items-start sm:justify-center sm:gap-3 sm:p-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-500 text-white">
-                  <XCircle size={21} />
-                </div>
-
-                <div className="min-w-0 flex-1 sm:flex-none">
-                  <p className="text-xs font-semibold text-slate-700">Absent</p>
-
-                  <h3 className="mt-1 text-2xl font-bold leading-none text-slate-900">
-                    1
-                  </h3>
-                </div>
-
-                <span className="shrink-0 text-xs font-semibold text-red-600 sm:mt-1">
-                  0%
-                </span>
-              </div>
-            </div>
-          </section>
+          <p className="mt-1 text-sm text-slate-500">
+            Record your attendance for today.
+          </p>
         </div>
 
-        {/* ================================== */}
-        {/* ATTENDANCE HISTORY */}
-        {/* ================================== */}
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {/* Check In Card */}
+          <div className="rounded-xl border border-blue-100 bg-blue-50 p-4">
+            <div className="flex items-center gap-3">
+              <div className="rounded-xl bg-blue-800 p-3 text-white">
+                <LogIn size={22} />
+              </div>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
-          {/* HISTORY HEADER */}
+              <div>
+                <p className="text-sm text-slate-700">Check In</p>
 
-          <div className="mb-5">
-            <h2 className="text-base font-bold text-slate-900">
-              Attendance History
-            </h2>
-
-            <p className="mt-1 text-xs text-slate-500">
-              Review your previous attendance records.
-            </p>
-          </div>
-
-          {/* SEARCH & FILTER */}
-
-          <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-[1fr_170px_170px_auto]">
-            {/* SEARCH */}
-
-            <div className="relative">
-              <Search
-                size={17}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
-              />
-
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => handleSearch(e.target.value)}
-                placeholder="Search date or status..."
-                className="h-10 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-3 text-sm outline-none transition focus:border-[#0F4C81] focus:ring-2 focus:ring-blue-100"
-              />
+                <h3 className="text-xl font-bold text-slate-900">
+                  {loading
+                    ? "Loading..."
+                    : todayAttendance?.clockInAt
+                      ? formatTime(todayAttendance.clockInAt)
+                      : "--:--"}
+                </h3>
+              </div>
             </div>
-
-            {/* STATUS FILTER */}
-
-            <select
-              value={statusFilter}
-              onChange={(e) => handleStatusFilter(e.target.value)}
-              className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-[#0F4C81]"
-            >
-              <option value="All">All Status</option>
-              <option value="Present">Present</option>
-              <option value="Late">Late</option>
-              <option value="Absent">Absent</option>
-            </select>
-
-            {/* MONTH FILTER */}
-
-            <input
-              type="month"
-              value={selectedMonth}
-              onChange={(e) => handleMonthFilter(e.target.value)}
-              className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-[#0F4C81]"
-            />
-
-            {/* RESET */}
 
             <button
               type="button"
-              onClick={handleResetFilter}
-              className="flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 px-4 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+              onClick={() => setConfirmation("check-in")}
+              disabled={loading || submitting || isCheckedIn}
+              className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-blue-800 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-900 disabled:cursor-not-allowed disabled:bg-slate-300"
             >
-              <RotateCcw size={15} />
-              Reset
+              <LogIn size={17} />
+
+              {submitting
+                ? "Processing..."
+                : isCheckedIn
+                  ? "Already Checked In"
+                  : "Check In"}
             </button>
           </div>
 
-          {/* DESKTOP TABLE */}
+          {/* Check Out Card */}
+          <div className="rounded-xl border border-green-100 bg-green-50 p-4">
+            <div className="flex items-center gap-3">
+              <div className="rounded-xl bg-green-600 p-3 text-white">
+                <LogOut size={22} />
+              </div>
 
-          <div className="hidden overflow-x-auto md:block">
-            <table className="w-full min-w-[650px] text-left text-sm">
-              <thead>
-                <tr className="border-y border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
-                  <th className="px-4 py-3">Date</th>
-                  <th className="px-4 py-3">Check In</th>
-                  <th className="px-4 py-3">Check Out</th>
-                  <th className="px-4 py-3">Working Hours</th>
-                  <th className="px-4 py-3">Status</th>
-                </tr>
-              </thead>
+              <div>
+                <p className="text-sm text-slate-700">Check Out</p>
 
-              <tbody>
-                {paginatedAttendance.map((record) => (
-                  <tr
-                    key={record.id}
-                    className="border-b border-slate-100 transition hover:bg-slate-50"
-                  >
-                    <td className="px-4 py-4 font-medium text-slate-800">
-                      {formatDate(record.date)}
-                    </td>
+                <h3 className="text-xl font-bold text-slate-900">
+                  {loading
+                    ? "Loading..."
+                    : todayAttendance?.clockOutAt
+                      ? formatTime(todayAttendance.clockOutAt)
+                      : "--:--"}
+                </h3>
+              </div>
+            </div>
 
-                    <td className="px-4 py-4 text-slate-600">
-                      {record.checkIn}
-                    </td>
+            <button
+              type="button"
+              onClick={() => setConfirmation("check-out")}
+              disabled={
+                loading || submitting || !isCheckedIn || isCheckedOut
+              }
+              className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-green-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+            >
+              <LogOut size={17} />
 
-                    <td className="px-4 py-4 text-slate-600">
-                      {record.checkOut}
-                    </td>
+              {submitting
+                ? "Processing..."
+                : isCheckedOut
+                  ? "Already Checked Out"
+                  : "Check Out"}
+            </button>
+          </div>
+        </div>
 
-                    <td className="px-4 py-4 text-slate-600">
-                      {record.workingHours}
-                    </td>
+        {/* Attendance Status */}
+        <div
+          className={`mt-4 flex items-center gap-2 rounded-lg border p-4 text-sm font-medium ${
+            isCheckedOut
+              ? "border-green-200 bg-green-50 text-green-700"
+              : isCheckedIn
+                ? "border-blue-200 bg-blue-50 text-blue-700"
+                : "border-amber-200 bg-amber-50 text-amber-700"
+          }`}
+        >
+          {isCheckedOut ? (
+            <CheckCircle2 size={19} />
+          ) : (
+            <Clock3 size={19} />
+          )}
 
-                    <td className="px-4 py-4">
-                      <span
-                        className={`rounded-full px-3 py-1 text-xs font-semibold ${getStatusStyle(
-                          record.status,
-                        )}`}
-                      >
-                        {record.status}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          {loading
+            ? "Loading attendance status..."
+            : isCheckedOut
+              ? "Your attendance is completed for today."
+              : isCheckedIn
+                ? "You have checked in. Don't forget to check out."
+                : "You haven't checked in today."}
+        </div>
+      </section>
+
+      {/* Attendance History */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="mb-5">
+          <h2 className="text-lg font-semibold text-slate-900">
+            Attendance History
+          </h2>
+
+          <p className="mt-1 text-sm text-slate-500">
+            Review your previous attendance records.
+          </p>
+        </div>
+
+        {/* Filters */}
+        <div className="mb-5 grid grid-cols-1 gap-3 lg:grid-cols-[1fr_180px_180px]">
+          <div className="relative">
+            <Search
+              size={18}
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+            />
+
+            <input
+              type="text"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search date or outlet..."
+              className="w-full rounded-lg border border-slate-200 py-3 pl-10 pr-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            />
           </div>
 
-          {/* MOBILE HISTORY CARDS */}
+          <select
+            value={statusFilter}
+            onChange={(event) =>
+              setStatusFilter(event.target.value as AttendanceStatus)
+            }
+            className="rounded-lg border border-slate-200 bg-white px-3 py-3 text-sm outline-none focus:border-blue-500"
+          >
+            <option value="ALL">All Status</option>
+            <option value="COMPLETED">Completed</option>
+            <option value="INCOMPLETE">Incomplete</option>
+          </select>
 
-          <div className="space-y-3 md:hidden">
-            {paginatedAttendance.map((record) => (
-              <div
-                key={record.id}
-                className="rounded-xl border border-slate-200 p-4"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-bold text-slate-800">
-                    {formatDate(record.date)}
-                  </h3>
+          <input
+            type="month"
+            value={monthFilter}
+            onChange={(event) => setMonthFilter(event.target.value)}
+            className="rounded-lg border border-slate-200 px-3 py-3 text-sm outline-none focus:border-blue-500"
+          />
+        </div>
 
-                  <span
-                    className={`rounded-full px-3 py-1 text-[11px] font-semibold ${getStatusStyle(
-                      record.status,
-                    )}`}
+        <p className="mb-3 text-sm text-slate-500">
+          Showing attendance for {monthLabel}
+        </p>
+
+        {/* Desktop Table */}
+        <div className="hidden overflow-x-auto md:block">
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-y border-slate-200 bg-slate-50 text-slate-600">
+                <th className="px-4 py-4 font-semibold">Date</th>
+                <th className="px-4 py-4 font-semibold">Outlet</th>
+                <th className="px-4 py-4 font-semibold">Check In</th>
+                <th className="px-4 py-4 font-semibold">Check Out</th>
+                <th className="px-4 py-4 font-semibold">
+                  Working Hours
+                </th>
+                <th className="px-4 py-4 font-semibold">Status</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {loading ? (
+                <tr>
+                  <td
+                    colSpan={6}
+                    className="py-10 text-center text-slate-500"
                   >
-                    {record.status}
+                    Loading attendance history...
+                  </td>
+                </tr>
+              ) : attendance.length === 0 ? (
+                <tr>
+                  <td
+                    colSpan={6}
+                    className="py-10 text-center text-slate-500"
+                  >
+                    No attendance records found.
+                  </td>
+                </tr>
+              ) : (
+                attendance.map((record) => {
+                  const completed = Boolean(record.clockOutAt);
+
+                  return (
+                    <tr
+                      key={record.id}
+                      className="border-b border-slate-100 hover:bg-slate-50"
+                    >
+                      <td className="px-4 py-5 font-medium text-slate-900">
+                        {formatDate(record.date)}
+                      </td>
+
+                      <td className="px-4 py-5 text-slate-600">
+                        {record.outletName || "-"}
+                      </td>
+
+                      <td className="px-4 py-5 text-slate-600">
+                        {formatTime(record.clockInAt)}
+                      </td>
+
+                      <td className="px-4 py-5 text-slate-600">
+                        {formatTime(record.clockOutAt)}
+                      </td>
+
+                      <td className="px-4 py-5 text-slate-600">
+                        {formatDuration(
+                          record.clockInAt,
+                          record.clockOutAt,
+                        )}
+                      </td>
+
+                      <td className="px-4 py-5">
+                        {statusBadge(completed)}
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
+            </tbody>
+          </table>
+        </div>
+
+        {/* Mobile Cards */}
+        <div className="space-y-3 md:hidden">
+          {loading ? (
+            <p className="py-8 text-center text-sm text-slate-500">
+              Loading attendance history...
+            </p>
+          ) : attendance.length === 0 ? (
+            <p className="py-8 text-center text-sm text-slate-500">
+              No attendance records found.
+            </p>
+          ) : (
+            attendance.map((record) => {
+              const completed = Boolean(record.clockOutAt);
+
+              return (
+                <div
+                  key={record.id}
+                  className="rounded-xl border border-slate-200 p-4"
+                >
+                  <div className="mb-3 flex items-center justify-between gap-2">
+                    <p className="font-semibold text-slate-900">
+                      {formatDate(record.date)}
+                    </p>
+
+                    {statusBadge(completed)}
+                  </div>
+
+                  <p className="mb-3 text-xs text-slate-500">
+                    {record.outletName || "Outlet unavailable"}
+                  </p>
+
+                  <div className="grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                      <p className="text-xs text-slate-500">Check In</p>
+
+                      <p className="mt-1 font-medium text-slate-800">
+                        {formatTime(record.clockInAt)}
+                      </p>
+                    </div>
+
+                    <div>
+                      <p className="text-xs text-slate-500">Check Out</p>
+
+                      <p className="mt-1 font-medium text-slate-800">
+                        {formatTime(record.clockOutAt)}
+                      </p>
+                    </div>
+
+                    <div>
+                      <p className="text-xs text-slate-500">
+                        Working Hours
+                      </p>
+
+                      <p className="mt-1 font-medium text-slate-800">
+                        {formatDuration(
+                          record.clockInAt,
+                          record.clockOutAt,
+                        )}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+
+        {/* Pagination */}
+        <div className="mt-5 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-5 sm:flex-row">
+          <p className="text-sm text-slate-500">
+            Showing {startRecord} - {endRecord} of {totalRecords} records
+          </p>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={currentPage <= 1 || loading}
+              onClick={() =>
+                setCurrentPage((page) => Math.max(1, page - 1))
+              }
+              className="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Previous
+            </button>
+
+            <span className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-800">
+              {currentPage}
+            </span>
+
+            <button
+              type="button"
+              disabled={currentPage >= totalPages || loading}
+              onClick={() =>
+                setCurrentPage((page) =>
+                  Math.min(totalPages, page + 1),
+                )
+              }
+              className="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Next
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Confirmation Dialog */}
+      <AlertDialog
+        open={confirmation !== null}
+        onOpenChange={(open) => {
+          if (!open && !submitting) {
+            setConfirmation(null);
+          }
+        }}
+      >
+        <AlertDialogContent>
+          {confirmation === "check-in" ? (
+            <>
+              <AlertDialogHeader>
+                <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
+                  <LogIn size={24} />
+                </div>
+
+                <AlertDialogTitle>
+                  Confirm Check In
+                </AlertDialogTitle>
+
+                <AlertDialogDescription>
+                  Are you sure you want to check in now? Please make sure
+                  you are ready to start your working day.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+
+              <div className="rounded-lg bg-blue-50 p-4">
+                <p className="text-sm text-slate-500">
+                  Check In Time
+                </p>
+
+                <p className="mt-1 text-xl font-bold text-slate-900">
+                  {formatTime(new Date().toISOString())}
+                </p>
+              </div>
+
+              <AlertDialogFooter>
+                <AlertDialogCancel disabled={submitting}>
+                  Cancel
+                </AlertDialogCancel>
+
+                <Button
+                  type="button"
+                  disabled={submitting}
+                  onClick={handleClockIn}
+                  className="bg-blue-800 hover:bg-blue-900"
+                >
+                  {submitting ? "Processing..." : "Yes, Check In"}
+                </Button>
+              </AlertDialogFooter>
+            </>
+          ) : (
+            <>
+              <AlertDialogHeader>
+                <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-green-100 text-green-700">
+                  <LogOut size={24} />
+                </div>
+
+                <AlertDialogTitle>
+                  Confirm Check Out
+                </AlertDialogTitle>
+
+                <AlertDialogDescription>
+                  Are you sure you want to check out? This action will
+                  complete your attendance for today.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+
+              <div className="space-y-3 rounded-lg bg-green-50 p-4">
+                <div className="flex justify-between">
+                  <span className="text-sm text-slate-500">
+                    Check In
+                  </span>
+
+                  <span className="text-sm font-semibold text-slate-900">
+                    {formatTime(todayAttendance?.clockInAt ?? null)}
                   </span>
                 </div>
 
-                <div className="mt-4 grid grid-cols-2 gap-3">
-                  <div>
-                    <p className="text-xs text-slate-400">Check In</p>
+                <div className="flex justify-between">
+                  <span className="text-sm text-slate-500">
+                    Check Out
+                  </span>
 
-                    <p className="mt-1 text-sm font-semibold text-slate-700">
-                      {record.checkIn}
-                    </p>
-                  </div>
+                  <span className="text-sm font-semibold text-slate-900">
+                    {formatTime(checkoutTime)}
+                  </span>
+                </div>
 
-                  <div>
-                    <p className="text-xs text-slate-400">Check Out</p>
+                <div className="border-t border-green-200 pt-3">
+                  <div className="flex justify-between gap-3">
+                    <span className="text-sm font-medium text-slate-600">
+                      Estimated Working Hours
+                    </span>
 
-                    <p className="mt-1 text-sm font-semibold text-slate-700">
-                      {record.checkOut}
-                    </p>
-                  </div>
-
-                  <div className="col-span-2 border-t border-slate-100 pt-3">
-                    <p className="text-xs text-slate-400">Working Hours</p>
-
-                    <p className="mt-1 text-sm font-semibold text-slate-700">
-                      {record.workingHours}
-                    </p>
+                    <span className="text-sm font-bold text-slate-900">
+                      {estimatedWorkingHours}
+                    </span>
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
 
-          {/* EMPTY STATE */}
+              <AlertDialogFooter>
+                <AlertDialogCancel disabled={submitting}>
+                  Cancel
+                </AlertDialogCancel>
 
-          {paginatedAttendance.length === 0 && (
-            <div className="flex flex-col items-center justify-center py-12 text-center">
-              <CalendarDays size={36} className="text-slate-300" />
-
-              <h3 className="mt-3 text-sm font-semibold text-slate-700">
-                No attendance records found
-              </h3>
-
-              <p className="mt-1 text-xs text-slate-400">
-                Try changing your search or filter.
-              </p>
-            </div>
+                <Button
+                  type="button"
+                  disabled={submitting}
+                  onClick={handleClockOut}
+                  className="bg-green-600 hover:bg-green-700"
+                >
+                  {submitting ? "Processing..." : "Yes, Check Out"}
+                </Button>
+              </AlertDialogFooter>
+            </>
           )}
-
-          {/* PAGINATION */}
-
-          {filteredAttendance.length > 0 && (
-            <div className="mt-5 flex flex-col items-center gap-4 border-t border-slate-100 pt-4 sm:flex-row sm:justify-between">
-              {/* RECORD COUNT */}
-              <p className="text-center text-xs text-slate-500">
-                Showing{" "}
-                <span className="font-semibold text-slate-700">
-                  {startRecord}-{endRecord}
-                </span>{" "}
-                of{" "}
-                <span className="font-semibold text-slate-700">
-                  {filteredAttendance.length}
-                </span>{" "}
-                records
-              </p>
-
-              {/* PAGINATION */}
-              <Pagination className="mx-auto w-full justify-center sm:mx-0 sm:w-auto sm:justify-end">
-                <PaginationContent className="w-full justify-center sm:w-auto">
-                  <PaginationItem>
-                    <PaginationPrevious
-                      href="#"
-                      aria-disabled={currentPage === 1}
-                      className={
-                        currentPage === 1
-                          ? "pointer-events-none opacity-40"
-                          : "cursor-pointer"
-                      }
-                      onClick={(e) => {
-                        e.preventDefault();
-
-                        if (currentPage > 1) {
-                          setCurrentPage((prev) => prev - 1);
-                        }
-                      }}
-                    />
-                  </PaginationItem>
-
-                  {Array.from(
-                    { length: totalPages },
-                    (_, index) => index + 1,
-                  ).map((page) => (
-                    <PaginationItem key={page}>
-                      <PaginationLink
-                        href="#"
-                        isActive={currentPage === page}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          setCurrentPage(page);
-                        }}
-                      >
-                        {page}
-                      </PaginationLink>
-                    </PaginationItem>
-                  ))}
-
-                  <PaginationItem>
-                    <PaginationNext
-                      href="#"
-                      aria-disabled={currentPage === totalPages}
-                      className={
-                        currentPage === totalPages
-                          ? "pointer-events-none opacity-40"
-                          : "cursor-pointer"
-                      }
-                      onClick={(e) => {
-                        e.preventDefault();
-
-                        if (currentPage < totalPages) {
-                          setCurrentPage((prev) => prev + 1);
-                        }
-                      }}
-                    />
-                  </PaginationItem>
-                </PaginationContent>
-              </Pagination>
-            </div>
-          )}
-        </section>
-      </main>
-
-      {/* MOBILE BOTTOM NAVIGATION */}
-
-      <AttendanceBottomNav />
-    </>
+        </AlertDialogContent>
+      </AlertDialog>
+    </div>
   );
-};
-
-export default AttendancePage;
+}
