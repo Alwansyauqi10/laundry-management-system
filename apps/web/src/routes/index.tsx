@@ -33,6 +33,7 @@ import OutletsPage from "@/pages/OutletsPage";
 import PasswordPage from "@/pages/PasswordPage";
 import UsersPage from "@/pages/UsersPage";
 import VerifyChangeEmailPage from "@/pages/VerifyEmailChangePage";
+import OrdersPage from "@/pages/OrdersPage";
 
 export default function AppRoutes() {
   return (
