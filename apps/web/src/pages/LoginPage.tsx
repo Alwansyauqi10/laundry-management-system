@@ -22,12 +22,25 @@ export default function LoginPage() {
       const response = await api.get<{ user: CurrentUser }>("/auth/me");
       const role = response.data.user.role;
 
-      if (role === "SUPER_ADMIN" || role === "OUTLET_ADMIN") {
-        navigate("/admin");
-        return;
-      }
+      switch (role) {
+        case "SUPER_ADMIN":
+        case "OUTLET_ADMIN":
+          navigate("/admin");
+          break;
 
-      navigate("/");
+        case "WORKER":
+          navigate("/workers");
+          break;
+
+        case "DRIVER":
+          navigate("/drivers");
+          break;
+
+        case "CUSTOMER":
+        default:
+          navigate("/");
+          break;
+      }
     } catch {
       navigate("/");
     }

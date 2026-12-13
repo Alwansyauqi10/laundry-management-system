@@ -4,7 +4,7 @@ import {
   Shirt,
   Truck,
   Users,
-  Store
+  Store,
 } from "lucide-react";
 
 export const dashboardSidebarMenu = [
@@ -26,20 +26,45 @@ export const dashboardSidebarMenu = [
     icon: Store,
     roles: ["SUPER_ADMIN"],
   },
+  
+  // Worker
+  {
+    label: "Dashboard",
+    path: "/workers",
+    icon: LayoutDashboard,
+    roles: ["WORKER"],
+  },
   {
     label: "Attendance",
-    path: "/attendance",
+    path: "/workers/attendance",
     icon: ClipboardCheck,
+    roles: ["WORKER"],
   },
   {
     label: "Worker Management",
-    path: "/workers",
+    path: "/workers/management",
     icon: Shirt,
+    roles: ["WORKER"],
+  },
+
+  // Driver
+  {
+    label: "Dashboard",
+    path: "/drivers",
+    icon: LayoutDashboard,
+    roles: ["DRIVER"],
+  },
+  {
+    label: "Attendance",
+    path: "/drivers/attendance",
+    icon: ClipboardCheck,
+    roles: ["DRIVER"],
   },
   {
     label: "Driver Management",
-    path: "/drivers",
+    path: "/drivers/management",
     icon: Truck,
+    roles: ["DRIVER"],
   },
 ];
 
