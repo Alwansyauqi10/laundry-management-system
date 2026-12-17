@@ -9,7 +9,7 @@ import userRouter from "./modules/user/user.router";
 import outletRouter from "./modules/outlet/outlet.router";
 import { globalError, notFoundError } from "./utils/errors";
 import attendanceRouter from "./modules/attendance/attendance.router";
-
+import laundryItemRouter from "./modules/laundry-item/laundry-item.router";
 
 const app = express();
 
@@ -48,6 +48,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/addresses", addressRoutes);
 app.use("/api/users", userRouter);
 app.use("/api/outlets", outletRouter);
+app.use("/api/laundry-items", laundryItemRouter);
 app.use("/api/attendance", attendanceRouter);
 
 app.use(notFoundError);
