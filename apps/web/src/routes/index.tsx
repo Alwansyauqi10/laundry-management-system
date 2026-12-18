@@ -37,6 +37,7 @@ import UsersPage from "@/pages/UsersPage";
 import VerifyChangeEmailPage from "@/pages/VerifyEmailChangePage";
 import RoleRoute from "@/components/RoleRoute";
 import LaundryItemsPage from "@/pages/LaundryItemsPage";
+import AttendanceReportPage from "@/pages/AttendanceReportPage";
 
 export default function AppRoutes() {
   return (
@@ -105,6 +106,7 @@ export default function AppRoutes() {
           <Route path="users" element={<UsersPage />} />
           <Route path="outlets" element={<OutletsPage />} />
           <Route path="laundry-items" element={<LaundryItemsPage />} />
+          <Route path="attendance-report" element={<AttendanceReportPage />} />
         </Route>
       </Route>
       {/* 404 */}
