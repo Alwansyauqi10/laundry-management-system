@@ -6,6 +6,7 @@ import {
   Users,
   Store,
   Tags,
+  CalendarCheck,
 } from "lucide-react";
 
 export const dashboardSidebarMenu = [
@@ -31,6 +32,13 @@ export const dashboardSidebarMenu = [
     label: "Laundry Items",
     path: "/laundry-items",
     icon: Tags,
+    roles: ["SUPER_ADMIN"],
+  },
+  // Attendance Report
+  {
+    label: "Attendance Report",
+    path: "/attendance-report",
+    icon: CalendarCheck,
     roles: ["SUPER_ADMIN"],
   },
 
