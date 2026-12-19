@@ -13,7 +13,6 @@ import LoginPage from "@/pages/LoginPage";
 import ProfileDetailPage from "@/pages/ProfileDetailPage";
 import ProfilePage from "@/pages/ProfilePage";
 import RegisterPage from "@/pages/RegisterPage";
-import ReviewsPage from "@/pages/ReviewsPage";
 import ServicesPage from "@/pages/ServicesPage";
 import VerifyEmailPage from "@/pages/VerifyEmailPage";
 
@@ -26,17 +25,17 @@ import DriverDashboardPage from "@/pages/feature 3/DriverDashboardPage";
 import WorkersPage from "@/pages/feature 3/WorkersPage";
 
 // feature 2
-import AdminRoute from "@/components/AdminRoute";
 import AdminDashboardPage from "@/pages/AdminDashboardPage";
 import EditAddressPage from "@/pages/EditAddressPage";
 import EmailPage from "@/pages/EmailPage";
-import OrdersPage from "@/pages/OrdersPage";
 import OutletsPage from "@/pages/OutletsPage";
 import PasswordPage from "@/pages/PasswordPage";
 import UsersPage from "@/pages/UsersPage";
 import VerifyChangeEmailPage from "@/pages/VerifyEmailChangePage";
 import OrdersPage from "@/pages/OrdersPage";
 import RoleRoute from "@/components/RoleRoute";
+import OrderTrackingPage from "@/pages/OrderTrackingPage";
+import AdminRoute from "@/components/AdminRoute";
 
 export default function AppRoutes() {
   return (
@@ -45,7 +44,6 @@ export default function AppRoutes() {
       <Route path="/" element={<Home />} />
       <Route path="/services" element={<ServicesPage />} />
       <Route path="/how-it-works" element={<HowItWorksPage />} />
-      <Route path="/reviews" element={<ReviewsPage />} />
       <Route path="/faq" element={<FAQPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/verify-email" element={<VerifyEmailPage />} />
@@ -67,6 +65,7 @@ export default function AppRoutes() {
 
         {/* Orders Route */}
         <Route path="/orders" element={<OrdersPage />} />
+        <Route path="/orders/:orderId" element={<OrderTrackingPage />} />
       </Route>
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route
