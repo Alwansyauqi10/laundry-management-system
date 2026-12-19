@@ -1,4 +1,4 @@
-import type { CreateAddressData } from "@/lib/addess.api";
+import type { CreateAddressData } from "@/lib/address.api";
 
 type AddressDetails = Omit<CreateAddressData, "latitude" | "longitude">;
 

@@ -1,6 +1,9 @@
+import AffordablePricing from "@/components/AffordablePricing";
 import Footer from "@/components/Footer";
+import HowLaundrixHelps from "@/components/HowLaundrixHelps";
 import Jumbotron from "@/components/Jumbotron";
 import Navbar from "@/components/Navbar";
+import QualityPromise from "@/components/QualityPromises";
 import ServiceBenefits from "@/components/ServiceBenefits";
 
 function Home() {
@@ -11,6 +14,12 @@ function Home() {
       <Jumbotron />
 
       <ServiceBenefits />
+
+      <HowLaundrixHelps />
+
+      <QualityPromise />
+
+      <AffordablePricing />
 
       <Footer />
     </div>
