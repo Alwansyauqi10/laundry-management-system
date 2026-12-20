@@ -2,42 +2,43 @@ import { Route, Routes } from "react-router-dom";
 
 // Feature 1
 import ProtectedRoute from "@/components/ProtectedRoute";
-import AddressPage from "@/pages/AddressPage";
-import ConfirmResetPasswordPage from "@/pages/ConfirmResetPasswordPage";
-import CreateAddressPage from "@/pages/CreateAddressPage";
-import FAQPage from "@/pages/FAQPage";
-import ForgotPasswordPage from "@/pages/ForgotPasswordPage";
-import Home from "@/pages/HomePage";
-import HowItWorksPage from "@/pages/HowItWorksPage";
-import LoginPage from "@/pages/LoginPage";
-import ProfileDetailPage from "@/pages/ProfileDetailPage";
-import ProfilePage from "@/pages/ProfilePage";
-import RegisterPage from "@/pages/RegisterPage";
-import ServicesPage from "@/pages/ServicesPage";
-import VerifyEmailPage from "@/pages/VerifyEmailPage";
+import AddressPage from "@/pages/Address/AddressPage";
+import ConfirmResetPasswordPage from "@/pages/Password/ConfirmResetPasswordPage";
+import CreateAddressPage from "@/pages/Address/CreateAddressPage";
+import FAQPage from "@/pages/Landing/FAQPage";
+import ForgotPasswordPage from "@/pages/Password/ForgotPasswordPage";
+import Home from "@/pages/Landing/HomePage";
+import HowItWorksPage from "@/pages/Landing/HowItWorksPage";
+import LoginPage from "@/pages/Auth/LoginPage";
+import ProfileDetailPage from "@/pages/Profile/ProfileDetailPage";
+import ProfilePage from "@/pages/Profile/ProfilePage";
+import RegisterPage from "@/pages/Auth/RegisterPage";
+import ServicesPage from "@/pages/Landing/ServicesPage";
+import VerifyEmailPage from "@/pages/Email/VerifyEmailPage";
+import EditAddressPage from "@/pages/Address/EditAddressPage";
+import PasswordPage from "@/pages/Password/PasswordPage";
+import EmailPage from "@/pages/Email/EmailPage";
+import VerifyChangeEmailPage from "@/pages/Email/VerifyEmailChangePage";
+import OrdersPage from "@/pages/Orders/OrdersPage";
+import OrderTrackingPage from "@/pages/Orders/OrderTrackingPage";
 
 // Feature 3
 import DashboardLayout from "@/layouts/DashboardLayout";
 import AttendancePage from "@/pages/feature 3/AttendancePage";
+import DriverDashboardPage from "@/pages/feature 3/DriverDashboardPage";
 import DriversPage from "@/pages/feature 3/DriversPage";
 import WorkerDashboardPage from "@/pages/feature 3/WorkerDashboardPage";
-import DriverDashboardPage from "@/pages/feature 3/DriverDashboardPage";
 import WorkersPage from "@/pages/feature 3/WorkersPage";
 
 // feature 2
-import AdminDashboardPage from "@/pages/AdminDashboardPage";
-import EditAddressPage from "@/pages/EditAddressPage";
-import EmailPage from "@/pages/EmailPage";
-import OutletsPage from "@/pages/OutletsPage";
-import PasswordPage from "@/pages/PasswordPage";
-import UsersPage from "@/pages/UsersPage";
-import VerifyChangeEmailPage from "@/pages/VerifyEmailChangePage";
-import RoleRoute from "@/components/RoleRoute";
-import OrderTrackingPage from "@/pages/OrderTrackingPage";
 import AdminRoute from "@/components/AdminRoute";
-import LaundryItemsPage from "@/pages/LaundryItemsPage";
-import AttendanceReportPage from "@/pages/AttendanceReportPage";
+import RoleRoute from "@/components/RoleRoute";
+import AdminDashboardPage from "@/pages/AdminDashboardPage";
 import AssignmentsPage from "@/pages/AssignmentsPage";
+import AttendanceReportPage from "@/pages/AttendanceReportPage";
+import LaundryItemsPage from "@/pages/LaundryItemsPage";
+import OutletsPage from "@/pages/OutletsPage";
+import UsersPage from "@/pages/UsersPage";
 
 export default function AppRoutes() {
   return (
