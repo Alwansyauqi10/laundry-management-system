@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import AddressMap, { type Coordinates } from "@/components/AddressMap";
+import AddressMap, { type Coordinates } from "@/components/Address/AddressMap";
 import FieldError from "@/components/FieldError";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

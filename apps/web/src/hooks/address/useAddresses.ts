@@ -4,7 +4,7 @@ import {
   getAddresses,
   updateAddress,
   type CreateAddressData,
-} from "@/lib//addess.api";
+} from "@/lib//address.api";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 

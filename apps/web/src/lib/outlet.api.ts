@@ -38,37 +38,54 @@ export interface OutletListParams {
   sortOrder: string;
 }
 
+const OUTLETS_PER_PAGE = 100;
+
 export const getOutlets = async (params: OutletListParams) => {
-  const response = await api.get<{ data: Outlet[]; meta: OutletListMeta }>(
-    "/outlets",
-    {
-      params: {
-        page: params.page,
-        take: 10,
-        search: params.search,
-        sortBy: params.sortBy,
-        sortOrder: params.sortOrder,
-      },
-    },
-  );
+  const response = await api.get<{
+    data: Outlet[];
+    meta: OutletListMeta;
+  }>("/outlets", {
+    params: { ...params, take: OUTLETS_PER_PAGE },
+  });
 
   return response.data;
 };
 
+export const getAllOutlets = async (): Promise<Outlet[]> => {
+  const firstPage = await getOutlets({
+    page: 1,
+    search: "",
+    sortBy: "name",
+    sortOrder: "asc",
+  });
+
+  const remainingPages = await Promise.all(
+    Array.from(
+      { length: Math.max(0, firstPage.meta.totalPages - 1) },
+      (_, index) =>
+        getOutlets({
+          page: index + 2,
+          search: "",
+          sortBy: "name",
+          sortOrder: "asc",
+        }),
+    ),
+  );
+
+  return [...firstPage.data, ...remainingPages.flatMap((page) => page.data)];
+};
+
 export const createOutlet = async (data: OutletData) => {
   const response = await api.post<{ data: Outlet }>("/outlets", data);
-
   return response.data.data;
 };
 
 export const updateOutlet = async (id: string, data: OutletData) => {
-  const response = await api.patch<{ data: Outlet }>("/outlets/" + id, data);
-
+  const response = await api.patch<{ data: Outlet }>(`/outlets/${id}`, data);
   return response.data.data;
 };
 
 export const deleteOutlet = async (id: string) => {
-  const response = await api.delete("/outlets/" + id);
-
+  const response = await api.delete(`/outlets/${id}`);
   return response.data;
 };

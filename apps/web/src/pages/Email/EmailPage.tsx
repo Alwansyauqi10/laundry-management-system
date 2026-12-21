@@ -86,7 +86,7 @@ export default function EmailPage() {
           />
         </div>
 
-        <div className="border-t border-gray-100 pt-6">
+        <div className="flex justify-center border-t border-gray-100 pt-6 md:justify-start">
           <Button
             type="submit"
             disabled={

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useAddresses, useDeleteAddress } from "@/hooks/address/useAddresses";
-import type { Address } from "@/lib/addess.api";
+import type { Address } from "@/lib/address.api";
 
 function AddressCard({
   address,

@@ -144,8 +144,7 @@ export default function PasswordPage() {
             }
             autoComplete="new-password"
           />
-
-          <div className="border-t border-gray-100 pt-6">
+          <div className="flex justify-center border-t border-gray-100 pt-6 md:justify-start">
             <Button
               type="submit"
               disabled={changePassword.isPending}

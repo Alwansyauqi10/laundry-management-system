@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { MapPin, LocateFixed } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import AddressMap, { type Coordinates } from "@/components/AddressMap";
-import AddressDetailsForm from "@/components/AddressDetailsForm";
+import AddressMap, { type Coordinates } from "@/components/Address/AddressMap";
+import AddressDetailsForm from "@/components/Address/AddressDetailsForm";
 import { useAddresses, useUpdateAddress } from "@/hooks/address/useAddresses";
-import type { CreateAddressData } from "@/lib/addess.api";
+import type { CreateAddressData } from "@/lib/address.api";
 
 type AddressDetails = Omit<CreateAddressData, "latitude" | "longitude">;
 
