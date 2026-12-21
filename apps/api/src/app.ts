@@ -11,6 +11,7 @@ import { globalError, notFoundError } from "./utils/errors";
 import attendanceRouter from "./modules/attendance/attendance.router";
 import laundryItemRouter from "./modules/laundry-item/laundry-item.router";
 import attendanceReportRouter from "./modules/attendance-report/attendance-report.router";
+import dashboardRouter from "./modules/dashboard/dashboard.router";
 
 import assignmentRouter from "./modules/assignment/assignment.router";
 
@@ -55,6 +56,7 @@ app.use("/api/laundry-items", laundryItemRouter);
 app.use("/api/assignments", assignmentRouter);
 app.use("/api/attendance", attendanceRouter);
 app.use("/api/attendance-reports", attendanceReportRouter);
+app.use("/api/dashboard", dashboardRouter);
 app.use(notFoundError);
 app.use(globalError);
 
