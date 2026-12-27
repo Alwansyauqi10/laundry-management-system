@@ -8,6 +8,7 @@ import {
   Tags,
   CalendarCheck,
   UserCog,
+  ClipboardList,
 } from "lucide-react";
 
 export const dashboardSidebarMenu = [
@@ -15,6 +16,12 @@ export const dashboardSidebarMenu = [
     label: "Dashboard",
     path: "/admin",
     icon: LayoutDashboard,
+    roles: ["SUPER_ADMIN", "OUTLET_ADMIN"],
+  },
+  {
+    label: "Order Management",
+    path: "/admin/orders",
+    icon: ClipboardList,
     roles: ["SUPER_ADMIN", "OUTLET_ADMIN"],
   },
   {
