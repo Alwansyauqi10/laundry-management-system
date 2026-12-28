@@ -39,6 +39,8 @@ import AttendanceReportPage from "@/pages/AttendanceReportPage";
 import LaundryItemsPage from "@/pages/LaundryItemsPage";
 import OutletsPage from "@/pages/OutletsPage";
 import UsersPage from "@/pages/UsersPage";
+import AdminOrdersPage from "@/pages/AdminOrdersPage";
+import CreateOrderPage from "@/pages/CreateOrderPage";
 
 export default function AppRoutes() {
   return (
@@ -100,6 +102,12 @@ export default function AppRoutes() {
       <Route element={<AdminRoute roles={["SUPER_ADMIN", "OUTLET_ADMIN"]} />}>
         <Route element={<DashboardLayout />}>
           <Route path="admin" element={<AdminDashboardPage />} />
+          <Route path="admin/orders" element={<AdminOrdersPage />} />
+        </Route>
+      </Route>
+      <Route element={<AdminRoute roles={["OUTLET_ADMIN"]} />}>
+        <Route element={<DashboardLayout />}>
+          <Route path="admin/orders/create" element={<CreateOrderPage />} />
         </Route>
       </Route>
       <Route element={<AdminRoute roles={["SUPER_ADMIN"]} />}>

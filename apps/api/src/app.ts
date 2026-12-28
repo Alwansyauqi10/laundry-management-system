@@ -14,6 +14,7 @@ import attendanceReportRouter from "./modules/attendance-report/attendance-repor
 import dashboardRouter from "./modules/dashboard/dashboard.router";
 
 import assignmentRouter from "./modules/assignment/assignment.router";
+import adminOrderRouter from "./modules/admin-order/admin-order.router";
 
 const app = express();
 
@@ -54,6 +55,7 @@ app.use("/api/users", userRouter);
 app.use("/api/outlets", outletRouter);
 app.use("/api/laundry-items", laundryItemRouter);
 app.use("/api/assignments", assignmentRouter);
+app.use("/api/admin/orders", adminOrderRouter);
 app.use("/api/attendance", attendanceRouter);
 app.use("/api/attendance-reports", attendanceReportRouter);
 app.use("/api/dashboard", dashboardRouter);
