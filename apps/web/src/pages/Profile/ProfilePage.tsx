@@ -7,6 +7,7 @@ const links = [
   { to: "/profile/address", label: "Address", end: false },
   { to: "/profile/password", label: "Password", end: false },
   { to: "/profile/email", label: "Email", end: false },
+  { to: "/profile/orders", label: "Order History", end: false },
 ];
 
 function ProfileSidebar() {

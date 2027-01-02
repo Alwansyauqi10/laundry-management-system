@@ -41,6 +41,7 @@ import OutletsPage from "@/pages/OutletsPage";
 import UsersPage from "@/pages/UsersPage";
 import AdminOrdersPage from "@/pages/AdminOrdersPage";
 import CreateOrderPage from "@/pages/CreateOrderPage";
+import OrderHistoryPage from "@/pages/OrderHistory/OrderHistoryPage";
 
 export default function AppRoutes() {
   return (
@@ -66,6 +67,7 @@ export default function AppRoutes() {
             path="verify-change-email"
             element={<VerifyChangeEmailPage />}
           />
+          <Route path="orders" element={<OrderHistoryPage />} />
         </Route>
 
         {/* Orders Route */}
