@@ -65,14 +65,32 @@ export interface Order {
   };
 }
 
+export interface OrderPagination {
+  currentPage: number;
+  totalPages: number;
+  totalItems: number;
+  limit: number;
+}
+
+export interface GetOrdersResponse {
+  orders: Order[];
+  pagination: OrderPagination;
+}
+
 export const createOrder = async (data: CreateOrderData) => {
   const response = await api.post<{ order: Order }>("/orders", data);
   return response.data.order;
 };
 
-export const getOrders = async () => {
-  const response = await api.get<{ orders: Order[] }>("/orders");
-  return response.data.orders;
+export const getOrders = async (
+  page = 1,
+  limit = 5,
+): Promise<GetOrdersResponse> => {
+  const response = await api.get<GetOrdersResponse>("/orders", {
+    params: { page, limit },
+  });
+
+  return response.data;
 };
 
 export const getOrderById = async (id: string) => {

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useOrders } from "@/hooks/order/useOrders";
-import type { Order } from "@/lib/order.api";
+import type { Order, OrderPagination } from "@/lib/order.api";
 import OrderHistoryCard from "@/components/order-history/OrderHistoryCard";
 import OrderHistoryPagination from "@/components/order-history/OrderHistoryPagination";
 
@@ -43,24 +43,26 @@ function OrderHistoryList({ orders }: { orders: Order[] }) {
   );
 }
 
-function OrderHistoryContent({ orders }: { orders: Order[] }) {
-  const [page, setPage] = useState(1);
-  const totalPages = Math.ceil(orders.length / ORDERS_PER_PAGE);
-  const currentPage = Math.min(page, totalPages);
-  const start = (currentPage - 1) * ORDERS_PER_PAGE;
-  const visibleOrders = orders.slice(start, start + ORDERS_PER_PAGE);
-
+function OrderHistoryContent({
+  orders,
+  pagination,
+  onPageChange,
+}: {
+  orders: Order[];
+  pagination: OrderPagination;
+  onPageChange: (page: number) => void;
+}) {
   return (
     <div className="space-y-5">
-      <OrderHistoryList orders={visibleOrders} />
+      <OrderHistoryList orders={orders} />
       <OrderHistoryPagination
-        currentPage={currentPage}
-        totalPages={totalPages}
-        onPageChange={setPage}
+        currentPage={pagination.currentPage}
+        totalPages={pagination.totalPages}
+        onPageChange={onPageChange}
       />
-      {totalPages > 1 && (
+      {pagination.totalPages > 1 && (
         <p className="text-center text-xs text-gray-500">
-          Page {currentPage} of {totalPages}
+          Page {pagination.currentPage} of {pagination.totalPages}
         </p>
       )}
     </div>
@@ -68,26 +70,35 @@ function OrderHistoryContent({ orders }: { orders: Order[] }) {
 }
 
 export default function OrderHistoryPage() {
-  const { data: orders = [], isLoading, isError } = useOrders();
+  const [page, setPage] = useState(1);
+  const { data, isLoading, isError } = useOrders(page, ORDERS_PER_PAGE);
+
+  const orders = data?.orders ?? [];
+  const pagination = data?.pagination;
 
   return (
     <div className="space-y-6">
-      <OrderHistoryHeader count={orders.length} />
+      <OrderHistoryHeader count={pagination?.totalItems ?? 0} />
+
       {isLoading && (
         <p className="text-sm text-gray-500">Loading order history...</p>
       )}
+
       {isError && (
         <p className="text-sm text-red-500">
           Unable to load your orders. Please try again.
         </p>
       )}
-      {!isLoading &&
-        !isError &&
-        (orders.length ? (
-          <OrderHistoryContent orders={orders} />
-        ) : (
-          <OrderHistoryEmpty />
-        ))}
+
+      {!isLoading && !isError && orders.length === 0 && <OrderHistoryEmpty />}
+
+      {!isLoading && !isError && pagination && orders.length > 0 && (
+        <OrderHistoryContent
+          orders={orders}
+          pagination={pagination}
+          onPageChange={setPage}
+        />
+      )}
     </div>
   );
 }
