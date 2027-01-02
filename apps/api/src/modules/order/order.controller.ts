@@ -34,14 +34,16 @@ export const createOrderController = async (req: Request, res: Response) => {
 
 export const getOrdersController = async (req: Request, res: Response) => {
   try {
-    const orders = await getOrdersService(
-      res.locals.userId,
-      req.query as GetOrdersQuerySchema,
-    );
+    const query = res.locals.validatedQuery as GetOrdersQuerySchema;
 
-    res.status(200).json({ orders: serializeBigInt(orders) });
+    const result = await getOrdersService(res.locals.userId, query);
+
+    return res.status(200).json({
+      message: "Orders retrieved successfully",
+      ...serializeBigInt(result),
+    });
   } catch (error) {
-    res.status(500).json({
+    return res.status(500).json({
       message:
         error instanceof Error ? error.message : "Unable to retrieve orders",
     });

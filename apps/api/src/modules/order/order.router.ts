@@ -14,7 +14,11 @@ orderRouter.use(authenticate);
 
 orderRouter.post("/", validate(createOrderSchema), createOrderController);
 
-orderRouter.get("/", validate(getOrdersQuerySchema), getOrdersController);
+orderRouter.get(
+  "/",
+  validate(getOrdersQuerySchema, "query"),
+  getOrdersController,
+);
 
 orderRouter.get("/:id", getOrderByIdController);
 

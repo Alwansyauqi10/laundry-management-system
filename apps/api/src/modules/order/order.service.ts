@@ -92,18 +92,36 @@ const buildOrderFilter = (
   return where;
 };
 
-export const getOrdersService = (
+export const getOrdersService = async (
   userId: string,
   query: GetOrdersQuerySchema,
 ) => {
-  return prisma.order.findMany({
-    where: buildOrderFilter(userId, query),
-    include: {
-      address: true,
-      outlet: true,
+  const { page, limit } = query;
+  const where = buildOrderFilter(userId, query);
+
+  const [orders, totalItems] = await prisma.$transaction([
+    prisma.order.findMany({
+      where,
+      include: {
+        address: true,
+        outlet: true,
+      },
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      skip: (page - 1) * limit,
+      take: limit,
+    }),
+    prisma.order.count({ where }),
+  ]);
+
+  return {
+    orders,
+    pagination: {
+      currentPage: page,
+      totalPages: Math.ceil(totalItems / limit),
+      totalItems,
+      limit,
     },
-    orderBy: { createdAt: "desc" },
-  });
+  };
 };
 
 export const getOrderByIdService = async (userId: string, orderId: string) => {

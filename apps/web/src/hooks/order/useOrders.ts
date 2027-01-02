@@ -9,10 +9,11 @@ import { toast } from "sonner";
 
 const orderKey = ["orders"];
 
-export function useOrders() {
+export function useOrders(page = 1, limit = 5) {
   return useQuery({
-    queryKey: orderKey,
-    queryFn: getOrders,
+    queryKey: [...orderKey, "list", page, limit],
+    queryFn: () => getOrders(page, limit),
+    placeholderData: (previousData) => previousData,
   });
 }
 
@@ -24,6 +25,7 @@ export function useOrderById(id: string) {
     refetchInterval: 10000,
   });
 }
+
 export function useCreateOrder() {
   const queryClient = useQueryClient();
 
