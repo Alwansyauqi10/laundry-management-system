@@ -235,23 +235,24 @@ model Attendance {
 }
 
 model Order {
-  id               String      @id @default(uuid())
-  invoiceNumber    String      @unique
-  customerId       String
-  addressId        String
-  outletId         String
-  pickupScheduleAt DateTime
-  notes            String?
-  totalWeight      String?
-  pricePerKg       BigInt?
-  subTotal         BigInt?
-  deliveryFee      BigInt?
-  totalAmount      BigInt?
-  status           OrderStatus @default(WAITING_FOR_PICKUP)
-  reminderSentAt   DateTime?
-  confirmedAt      DateTime?
-  createdAt        DateTime    @default(now())
-  updatedAt        DateTime    @updatedAt
+  id                  String      @id @default(uuid())
+  invoiceNumber       String      @unique
+  customerId          String
+  addressId           String
+  pickupRecipientName String?
+  outletId            String
+  pickupScheduleAt    DateTime
+  notes               String?
+  totalWeight         String?
+  pricePerKg          BigInt?
+  subTotal            BigInt?
+  deliveryFee         BigInt?
+  totalAmount         BigInt?
+  status              OrderStatus @default(WAITING_FOR_PICKUP)
+  reminderSentAt      DateTime?
+  confirmedAt         DateTime?
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime    @updatedAt
 
   customer           User                 @relation(fields: [customerId], references: [id])
   address            Address              @relation(fields: [addressId], references: [id])

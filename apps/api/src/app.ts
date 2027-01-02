@@ -15,6 +15,7 @@ import dashboardRouter from "./modules/dashboard/dashboard.router";
 
 import assignmentRouter from "./modules/assignment/assignment.router";
 import adminOrderRouter from "./modules/admin-order/admin-order.router";
+import orderRouter from "./modules/order/order.router";
 
 const app = express();
 
@@ -51,6 +52,7 @@ app.get("/api/health", (_req, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/addresses", addressRoutes);
+app.use("/api/orders", orderRouter);
 app.use("/api/users", userRouter);
 app.use("/api/outlets", outletRouter);
 app.use("/api/laundry-items", laundryItemRouter);
